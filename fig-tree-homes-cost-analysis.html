@@ -9,65 +9,50 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#002F68;--navy2:#1A2763;--green:#00CD67;--green-d:#00A352;--cyan:#00CDEF;--gold:#FFC858;--slate:#485282;--bg:#F6F6F9;--line:#E8E9EF;}
+:root{--navy:#002F68;--navy2:#1A2763;--green:#00CD67;--slate:#485282;--bg:#F6F6F9;--line:#E8E9EF;}
 *{box-sizing:border-box;}
-body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--navy2);margin:0;font-size:14px;line-height:1.5;background:var(--bg);-webkit-font-smoothing:antialiased;}
-.container{max-width:1180px;margin:0 auto;padding:28px 22px 40px;}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--navy2);margin:0;font-size:15px;line-height:1.6;background:var(--bg);-webkit-font-smoothing:antialiased;}
+.container{max-width:900px;margin:0 auto;padding:28px 22px 40px;}
 .logo{height:34px;display:block;margin-bottom:18px;}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);margin:0 0 8px;}
 .bar{background:var(--navy);color:#fff;padding:18px 24px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:18px;}
 .bar .lab{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.75;}
 .bar .name{font-family:'DM Serif Display',Georgia,serif;font-size:28px;line-height:1.15;}
 .bar .meta{text-align:right;font-size:13px;opacity:.9;}
-h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;color:var(--navy);font-size:23px;margin:30px 0 6px;}
-.lead{color:var(--slate);margin:0 0 12px;font-size:13.5px;}
-.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;}
-.how ul,.bottom ul{margin:6px 0 0;padding-left:20px;}
-.how li,.bottom li{margin:4px 0;}
-.bottom{border-left:5px solid var(--green);}
-.bottom li b.t{color:var(--navy);}
-.callout{background:#FFF8E6;border:1px solid #F3D58A;border-radius:12px;padding:14px 18px;margin-top:12px;font-size:14px;}
-.tw{overflow-x:auto;}
-table{border-collapse:separate;border-spacing:0;width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px;}
-th{background:var(--navy);color:#fff;font-weight:600;font-size:11.5px;text-align:right;padding:9px 10px;vertical-align:bottom;line-height:1.25;}
+h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;color:var(--navy);font-size:22px;margin:26px 0 8px;}
+.plain{background:#FFF8E6;border:1px solid #F3D58A;border-radius:12px;padding:16px 20px;}
+.plain p{margin:0 0 10px;} .plain p:last-child{margin:0;}
+.how{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 20px;font-size:14px;}
+.bottom{background:#fff;border:1px solid var(--line);border-left:5px solid var(--green);border-radius:12px;padding:14px 20px;}
+.bottom ul{margin:0;padding-left:20px;} .bottom li{margin:6px 0;}
+table{border-collapse:separate;border-spacing:0;width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px;}
+th{background:var(--navy);color:#fff;font-weight:600;font-size:12px;text-align:right;padding:9px 12px;line-height:1.3;}
 th:first-child,td:first-child{text-align:left;}
-th .tn{display:block;font-weight:400;font-size:10px;opacity:.8;margin-top:2px;}
-td{padding:8px 10px;text-align:right;border-top:1px solid var(--line);white-space:nowrap;}
+td{padding:8px 12px;text-align:right;border-top:1px solid var(--line);}
 tr:nth-child(even) td{background:#FAFAFC;}
-td .sub{display:block;font-size:11px;color:var(--slate);font-weight:400;}
-td.rk{text-align:center;font-weight:700;color:var(--slate);width:34px;}
-th.rk{text-align:center;}
-td.cost{font-weight:700;color:var(--navy);}
-td.neg{color:#B42318;}
-tr.top td{background:#EAFBF2 !important;}
-.t2 td:nth-child(2){text-align:left;white-space:normal;}
-.t2 th:nth-child(2){text-align:left;}
-.notes{font-size:12px;color:var(--slate);margin-top:26px;}
+td .sub{display:block;font-size:11px;color:var(--slate);}
+.notes{font-size:12px;color:var(--slate);margin-top:22px;padding-left:18px;}
 .notes li{margin:3px 0;}
-.contact{margin-top:24px;font-size:13px;color:var(--slate);}
+.contact{margin-top:18px;font-size:13px;color:var(--slate);}
 .contact a{color:var(--navy);font-weight:600;}
-@media screen and (max-width:760px){
+@media screen and (max-width:640px){
   .bar .meta{text-align:left;}
   table,thead,tbody,tr,td{display:block;width:100%;}
-  thead{display:none;}
-  table{border:none;background:none;}
+  thead{display:none;} table{border:none;background:none;}
   tr{background:#fff;border:1px solid var(--line);border-radius:12px;margin:0 0 10px;padding:6px 12px;}
   tr:nth-child(even) td{background:none;}
-  tr.top{background:#EAFBF2;}
-  td{border:none;display:flex;justify-content:space-between;gap:12px;padding:4px 0;white-space:normal;text-align:right;}
-  td::before{content:attr(data-label);font-weight:600;color:var(--slate);text-align:left;font-size:12px;}
-  td.rk{display:none;}
-  td:first-child,.t2 td:nth-child(2){display:block;text-align:left;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:2px;}
-  td:first-child::before,.t2 td:nth-child(2)::before{content:none;}
+  td{border:none;display:flex;justify-content:space-between;gap:12px;padding:4px 0;}
+  td::before{content:attr(data-label);font-weight:600;color:var(--slate);font-size:12px;text-align:left;}
+  td:first-child{display:block;border-bottom:1px solid var(--line);padding-bottom:6px;}
+  td:first-child::before{content:none;}
 }
 @media print{
-  body{background:#fff;font-size:11px;}
+  body{background:#fff;font-size:12.5px;}
   .container{max-width:none;padding:0;}
-  table{font-size:10px;} th{font-size:9px;padding:5px 6px;} td{padding:4px 6px;}
-  h2{font-size:18px;margin-top:18px;page-break-after:avoid;}
+  h2{font-size:18px;margin:16px 0 6px;}
   .blk{break-inside:avoid;page-break-inside:avoid;}
-  td .sub{display:inline;margin-left:4px;}
-  @page{size:letter landscape;margin:0.45in;}
+  table{font-size:11px;} th{font-size:10px;padding:6px 10px;} td{padding:5px 10px;}
+  @page{size:letter;margin:0.5in;}
 }
 </style>
 </head>
@@ -77,71 +62,63 @@ tr.top td{background:#EAFBF2 !important;}
   <p class="eyebrow">Cost Analysis</p>
   <div class="bar">
     <div><div class="lab">Prepared For</div><div class="name">Fig Tree Homes, LLC</div></div>
-    <div class="meta">Prepared December 10, 2026 at 1:35 PM EST<br>Larry Coon &middot; BusinessLoans.com</div>
+    <div class="meta">Prepared December 10, 2026 at 1:41 PM EST<br>Larry Coon &middot; BusinessLoans.com</div>
   </div>
 
-  <div class="card how">
-    <b>How this compares the offers</b>
-    <ul>
-      <li><b>Same loan amount for every offer: $250,000</b>, so the dollars line up. iBusiness Funding approved $250,000 in hand, which is a $274,975 loan once its fee is added; it is scaled to a $250,000 loan here like the others.</li>
-      <li><b>All-in cost</b> = the interest you pay up to the month you pay the loan off, plus the origination fee charged by the lender. Every offer waives 100% of the remaining interest when you pay off early, so paying off sooner always costs less.</li>
-      <li><b>Cash in hand</b> = the loan amount minus the origination fee.</li>
-    </ul>
+  <div class="how">Every offer is priced on the <b>same $250,000 loan</b>, so this is apples to apples. <b>Total cost</b> means the interest you pay up to the day you pay the loan off, plus the lender&rsquo;s up-front fee. Every one of these offers forgives the rest of the interest when you pay early, so paying off sooner always costs less.</div>
+
+  <section class="blk">
+  <h2>The cheapest loan: RTMI 12-Month</h2>
+  <div class="plain">
+    <p>Total cost <b>$45,000</b> (18% of the loan), and no up-front fee. It is the cheapest offer on the table, about <b>$14,000</b> less than the next best.</p>
+    <p>The catch is the payment: <b>$5,673 a week</b>, about <b>$24,583 a month</b>, for a year.</p>
+    <p>Kapitus and Mulligan Funding&rsquo;s 12-month offers cost $17,250 to $18,500 more, with slightly higher payments. No reason to pick them over this one.</p>
   </div>
+  </section>
 
   <section class="blk">
-  <h2>The bottom line</h2>
-  <div class="card bottom">
-    <ul>
-      <li><b class="t">Lowest total cost: Offer 1, RTMI 12-Month.</b> $45,000 all-in (18.0% of the loan), no origination fee, done in 12 months. The trade-off is a big payment: about $24,583 a month ($5,673.08 weekly).</li>
-      <li><b class="t">Lowest cost with 18 months to pay: Offer 7, RTMI 18-Month.</b> $58,972 if paid off at month 12 (23.6%), $67,500 at month 18 (27.0%), no origination fee. About $17,639 a month.</li>
-      <li><b class="t">Lowest payment: Offer 11, iBusiness Funding 5-Year</b> at $6,903.31 a month. Through month 12 it leaves about $106,120 more cash in your business than RTMI 18-Month, and costs $15,722 more if you pay it off then. Through month 18 it leaves $170,534 more in your business and costs $30,476 more.</li>
-    </ul>
+  <h2>More breathing room: RTMI 18-Month</h2>
+  <div class="plain">
+    <p>The payment drops to <b>$4,071 a week</b>, about <b>$17,639 a month</b>. Pay it off at 12 months and the total cost is <b>$58,972</b>; run the full 18 months and it is <b>$67,500</b>. No up-front fee.</p>
+    <p>Every other 17 and 18-month offer (Chedr, Mulligan Funding and Kapitus) costs more <i>and</i> has a higher payment. No reason to pick one of them over this one.</p>
   </div>
-
   </section>
+
   <section class="blk">
-  <h2>Payments and fees</h2>
-  <p class="lead">What each offer costs to carry. Weekly payments are converted to about-per-month so they compare with the monthly ones.</p>
-  <div class="tw"><table>
-    <thead><tr><th>Offer</th><th>Payment</th><th>About per month</th><th>Origination fee<span class="tn">charged by the lender</span></th><th>Cash in hand<span class="tn">loan minus fee</span></th></tr></thead>
-    <tbody><tr><td data-label="Offer"><b>Offer 1 &middot; RTMI &middot; 12-Month</b></td><td data-label="Payment">$5,673.08 weekly &times; 52</td><td data-label="About per month">$24,583</td><td data-label="Origination fee (charged by the lender)">$0 <span class="sub">(no fee)</span></td><td data-label="Cash in hand">$250,000</td></tr><tr><td data-label="Offer"><b>Offer 2 &middot; Kapitus &middot; 12-Month</b></td><td data-label="Payment">$5,890.00 weekly &times; 52</td><td data-label="About per month">$25,523</td><td data-label="Origination fee (charged by the lender)">$6,250 <span class="sub">(2.5%)</span></td><td data-label="Cash in hand">$243,750</td></tr><tr><td data-label="Offer"><b>Offer 3 &middot; Mulligan Funding &middot; 12-Month</b></td><td data-label="Payment">$5,836.54 weekly &times; 52</td><td data-label="About per month">$25,292</td><td data-label="Origination fee (charged by the lender)">$10,000 <span class="sub">(4%)</span></td><td data-label="Cash in hand">$240,000</td></tr><tr><td data-label="Offer"><b>Offer 4 &middot; Chedr &middot; 17-Month</b></td><td data-label="Payment">$4,378.47 weekly &times; 72</td><td data-label="About per month">$18,973</td><td data-label="Origination fee (charged by the lender)">$7,550 <span class="sub">(3% + $50 wire)</span></td><td data-label="Cash in hand">$242,450</td></tr><tr><td data-label="Offer"><b>Offer 5 &middot; Chedr &middot; 17-Month</b></td><td data-label="Payment">$4,510.41 weekly &times; 72</td><td data-label="About per month">$19,545</td><td data-label="Origination fee (charged by the lender)">$50 <span class="sub">(0% + $50 wire)</span></td><td data-label="Cash in hand">$249,950</td></tr><tr><td data-label="Offer"><b>Offer 6 &middot; Mulligan Funding &middot; 17-Month</b></td><td data-label="Payment">$4,266.90 weekly &times; 74</td><td data-label="About per month">$18,490</td><td data-label="Origination fee (charged by the lender)">$10,000 <span class="sub">(4%)</span></td><td data-label="Cash in hand">$240,000</td></tr><tr><td data-label="Offer"><b>Offer 7 &middot; RTMI &middot; 18-Month</b></td><td data-label="Payment">$4,070.51 weekly &times; 78</td><td data-label="About per month">$17,639</td><td data-label="Origination fee (charged by the lender)">$0 <span class="sub">(no fee)</span></td><td data-label="Cash in hand">$250,000</td></tr><tr><td data-label="Offer"><b>Offer 8 &middot; Kapitus &middot; 18-Month</b></td><td data-label="Payment">$4,106.00 weekly &times; 78</td><td data-label="About per month">$17,793</td><td data-label="Origination fee (charged by the lender)">$10,000 <span class="sub">(4%)</span></td><td data-label="Cash in hand">$240,000</td></tr><tr><td data-label="Offer"><b>Offer 9 &middot; iBusiness Funding &middot; 3-Year</b></td><td data-label="Payment">$9,289.62 monthly &times; 36</td><td data-label="About per month">$9,290</td><td data-label="Origination fee (charged by the lender)">$22,707 <span class="sub">(9.99% of the cash in hand)</span></td><td data-label="Cash in hand">$227,293</td></tr><tr><td data-label="Offer"><b>Offer 10 &middot; iBusiness Funding &middot; 4-Year</b></td><td data-label="Payment">$7,740.08 monthly &times; 48</td><td data-label="About per month">$7,740</td><td data-label="Origination fee (charged by the lender)">$22,707 <span class="sub">(9.99% of the cash in hand)</span></td><td data-label="Cash in hand">$227,293</td></tr><tr><td data-label="Offer"><b>Offer 11 &middot; iBusiness Funding &middot; 5-Year</b></td><td data-label="Payment">$6,903.31 monthly &times; 60</td><td data-label="About per month">$6,903</td><td data-label="Origination fee (charged by the lender)">$22,707 <span class="sub">(9.99% of the cash in hand)</span></td><td data-label="Cash in hand">$227,293</td></tr></tbody>
-  </table></div>
-
+  <h2>The lowest payment: iBusiness Funding 5-Year</h2>
+  <div class="plain">
+    <p><b>$6,903 a month.</b> Compared with RTMI 18-Month, it leaves about <b>$106,120</b> more working in your business over the first year, and that room costs about <b>$15,722</b> more if you pay it off at month 12. By month 18 it is <b>$170,534</b> more in the business for <b>$30,476</b> more in cost.</p>
+    <p>The catch is the payoff: at month 12 you would still owe <b>$219,148</b> to close it out, versus <b>$97,306</b> on RTMI 18-Month. And its <b>$22,707</b> up-front fee is gone the day it funds, no matter how soon you pay it off.</p>
+    <p>The 3-Year ($9,290 a month) and 4-Year ($7,740 a month) sit in between: $66,722 and $71,059 if paid off at month 12.</p>
+  </div>
   </section>
+
   <section class="blk">
-  <h2>If you pay it off after 1 year (month 12)</h2>
-  <p class="lead">Ranked by all-in cost, lowest first. &ldquo;Cash in hand minus payments&rdquo; is the money from the loan still in your business after 12 months of payments; the payoff is the check that closes the loan out.</p>
-  <div class="tw"><table class="t2">
-    <thead><tr><th class="rk">Rank</th><th>Offer</th><th>Payments made<span class="tn">months 1&ndash;12</span></th><th>Cash in hand<br>minus payments</th><th>Payoff to<br>close it out</th><th>Interest</th><th>Origination<br>fee</th><th>All-in cost<span class="tn">interest + fee</span></th><th>% of<br>the loan</th></tr></thead>
-    <tbody><tr class="top"><td data-label="Rank" class="rk">1</td><td data-label="Offer"><b>Offer 1 &middot; RTMI &middot; 12-Month</b></td><td data-label="Payments made">$295,000</td><td data-label="Cash in hand minus payments" class="neg">&minus;$45,000</td><td data-label="Payoff to close it out">$0</td><td data-label="Interest">$45,000</td><td data-label="Origination fee">$0</td><td data-label="All-in cost" class="cost">$45,000</td><td data-label="% of the loan" class="cost">18.0%</td></tr><tr><td data-label="Rank" class="rk">2</td><td data-label="Offer"><b>Offer 7 &middot; RTMI &middot; 18-Month</b></td><td data-label="Payments made">$211,667</td><td data-label="Cash in hand minus payments" class="pos">$38,333</td><td data-label="Payoff to close it out">$97,306</td><td data-label="Interest">$58,972</td><td data-label="Origination fee">$0</td><td data-label="All-in cost" class="cost">$58,972</td><td data-label="% of the loan" class="cost">23.6%</td></tr><tr><td data-label="Rank" class="rk">3</td><td data-label="Offer"><b>Offer 2 &middot; Kapitus &middot; 12-Month</b></td><td data-label="Payments made">$306,000</td><td data-label="Cash in hand minus payments" class="neg">&minus;$62,250</td><td data-label="Payoff to close it out">$0</td><td data-label="Interest">$56,000</td><td data-label="Origination fee">$6,250</td><td data-label="All-in cost" class="cost">$62,250</td><td data-label="% of the loan" class="cost">24.9%</td></tr><tr><td data-label="Rank" class="rk">4</td><td data-label="Offer"><b>Offer 3 &middot; Mulligan Funding &middot; 12-Month</b></td><td data-label="Payments made">$303,500</td><td data-label="Cash in hand minus payments" class="neg">&minus;$63,500</td><td data-label="Payoff to close it out">$0</td><td data-label="Interest">$53,500</td><td data-label="Origination fee">$10,000</td><td data-label="All-in cost" class="cost">$63,500</td><td data-label="% of the loan" class="cost">25.4%</td></tr><tr><td data-label="Rank" class="rk">5</td><td data-label="Offer"><b>Offer 9 &middot; iBusiness Funding &middot; 3-Year</b></td><td data-label="Payments made">$111,475</td><td data-label="Cash in hand minus payments" class="pos">$115,818</td><td data-label="Payoff to close it out">$182,540</td><td data-label="Interest">$44,015</td><td data-label="Origination fee">$22,707</td><td data-label="All-in cost" class="cost">$66,722</td><td data-label="% of the loan" class="cost">26.7%</td></tr><tr><td data-label="Rank" class="rk">6</td><td data-label="Offer"><b>Offer 4 &middot; Chedr &middot; 17-Month</b></td><td data-label="Payments made">$227,681</td><td data-label="Cash in hand minus payments" class="pos">$14,769</td><td data-label="Payoff to close it out">$81,756</td><td data-label="Interest">$59,436</td><td data-label="Origination fee">$7,550</td><td data-label="All-in cost" class="cost">$66,986</td><td data-label="% of the loan" class="cost">26.8%</td></tr><tr><td data-label="Rank" class="rk">7</td><td data-label="Offer"><b>Offer 5 &middot; Chedr &middot; 17-Month</b></td><td data-label="Payments made">$234,542</td><td data-label="Cash in hand minus payments" class="pos">$15,408</td><td data-label="Payoff to close it out">$83,456</td><td data-label="Interest">$67,997</td><td data-label="Origination fee">$50</td><td data-label="All-in cost" class="cost">$68,047</td><td data-label="% of the loan" class="cost">27.2%</td></tr><tr><td data-label="Rank" class="rk">8</td><td data-label="Offer"><b>Offer 6 &middot; Mulligan Funding &middot; 17-Month</b></td><td data-label="Payments made">$221,879</td><td data-label="Cash in hand minus payments" class="pos">$18,121</td><td data-label="Payoff to close it out">$87,202</td><td data-label="Interest">$59,081</td><td data-label="Origination fee">$10,000</td><td data-label="All-in cost" class="cost">$69,081</td><td data-label="% of the loan" class="cost">27.6%</td></tr><tr><td data-label="Rank" class="rk">9</td><td data-label="Offer"><b>Offer 8 &middot; Kapitus &middot; 18-Month</b></td><td data-label="Payments made">$213,333</td><td data-label="Cash in hand minus payments" class="pos">$26,667</td><td data-label="Payoff to close it out">$97,146</td><td data-label="Interest">$60,479</td><td data-label="Origination fee">$10,000</td><td data-label="All-in cost" class="cost">$70,479</td><td data-label="% of the loan" class="cost">28.2%</td></tr><tr><td data-label="Rank" class="rk">10</td><td data-label="Offer"><b>Offer 10 &middot; iBusiness Funding &middot; 4-Year</b></td><td data-label="Payments made">$92,881</td><td data-label="Cash in hand minus payments" class="pos">$134,412</td><td data-label="Payoff to close it out">$205,471</td><td data-label="Interest">$48,352</td><td data-label="Origination fee">$22,707</td><td data-label="All-in cost" class="cost">$71,059</td><td data-label="% of the loan" class="cost">28.4%</td></tr><tr><td data-label="Rank" class="rk">11</td><td data-label="Offer"><b>Offer 11 &middot; iBusiness Funding &middot; 5-Year</b></td><td data-label="Payments made">$82,840</td><td data-label="Cash in hand minus payments" class="pos">$144,454</td><td data-label="Payoff to close it out">$219,148</td><td data-label="Interest">$51,988</td><td data-label="Origination fee">$22,707</td><td data-label="All-in cost" class="cost">$74,694</td><td data-label="% of the loan" class="cost">29.9%</td></tr></tbody>
-  </table></div>
-
+  <h2>Loan size limits</h2>
+  <div class="plain"><p>RTMI goes up to <b>$300,000</b>. If you need more, Mulligan Funding, Chedr and Kapitus 18-Month go to <b>$350,000</b>, and Kapitus 12-Month goes to <b>$400,000</b>. iBusiness Funding tops out at <b>$250,000</b> in your hand.</p></div>
   </section>
+
   <section class="blk">
-  <h2>If you pay it off after 18 months</h2>
-  <p class="lead">Same view at month 18. The 12 and 17-month offers are already paid in full by then, so their figures are their full cost.</p>
-  <div class="tw"><table class="t2">
-    <thead><tr><th class="rk">Rank</th><th>Offer</th><th>Payments made<span class="tn">months 1&ndash;18</span></th><th>Cash in hand<br>minus payments</th><th>Payoff to<br>close it out</th><th>Interest</th><th>Origination<br>fee</th><th>All-in cost<span class="tn">interest + fee</span></th><th>% of<br>the loan</th></tr></thead>
-    <tbody><tr class="top"><td data-label="Rank" class="rk">1</td><td data-label="Offer"><b>Offer 1 &middot; RTMI &middot; 12-Month</b> <span class="sub">paid off at month 12</span></td><td data-label="Payments made">$295,000</td><td data-label="Cash in hand minus payments" class="neg">&minus;$45,000</td><td data-label="Payoff to close it out">$0</td><td data-label="Interest">$45,000</td><td data-label="Origination fee">$0</td><td data-label="All-in cost" class="cost">$45,000</td><td data-label="% of the loan" class="cost">18.0%</td></tr><tr><td data-label="Rank" class="rk">2</td><td data-label="Offer"><b>Offer 2 &middot; Kapitus &middot; 12-Month</b> <span class="sub">paid off at month 12</span></td><td data-label="Payments made">$306,000</td><td data-label="Cash in hand minus payments" class="neg">&minus;$62,250</td><td data-label="Payoff to close it out">$0</td><td data-label="Interest">$56,000</td><td data-label="Origination fee">$6,250</td><td data-label="All-in cost" class="cost">$62,250</td><td data-label="% of the loan" class="cost">24.9%</td></tr><tr><td data-label="Rank" class="rk">3</td><td data-label="Offer"><b>Offer 3 &middot; Mulligan Funding &middot; 12-Month</b> <span class="sub">paid off at month 12</span></td><td data-label="Payments made">$303,500</td><td data-label="Cash in hand minus payments" class="neg">&minus;$63,500</td><td data-label="Payoff to close it out">$0</td><td data-label="Interest">$53,500</td><td data-label="Origination fee">$10,000</td><td data-label="All-in cost" class="cost">$63,500</td><td data-label="% of the loan" class="cost">25.4%</td></tr><tr><td data-label="Rank" class="rk">4</td><td data-label="Offer"><b>Offer 7 &middot; RTMI &middot; 18-Month</b></td><td data-label="Payments made">$317,500</td><td data-label="Cash in hand minus payments" class="neg">&minus;$67,500</td><td data-label="Payoff to close it out">$0</td><td data-label="Interest">$67,500</td><td data-label="Origination fee">$0</td><td data-label="All-in cost" class="cost">$67,500</td><td data-label="% of the loan" class="cost">27.0%</td></tr><tr><td data-label="Rank" class="rk">5</td><td data-label="Offer"><b>Offer 4 &middot; Chedr &middot; 17-Month</b> <span class="sub">paid off at month 17</span></td><td data-label="Payments made">$315,250</td><td data-label="Cash in hand minus payments" class="neg">&minus;$72,800</td><td data-label="Payoff to close it out">$0</td><td data-label="Interest">$65,250</td><td data-label="Origination fee">$7,550</td><td data-label="All-in cost" class="cost">$72,800</td><td data-label="% of the loan" class="cost">29.1%</td></tr><tr><td data-label="Rank" class="rk">6</td><td data-label="Offer"><b>Offer 5 &middot; Chedr &middot; 17-Month</b> <span class="sub">paid off at month 17</span></td><td data-label="Payments made">$324,750</td><td data-label="Cash in hand minus payments" class="neg">&minus;$74,800</td><td data-label="Payoff to close it out">$0</td><td data-label="Interest">$74,750</td><td data-label="Origination fee">$50</td><td data-label="All-in cost" class="cost">$74,800</td><td data-label="% of the loan" class="cost">29.9%</td></tr><tr><td data-label="Rank" class="rk">7</td><td data-label="Offer"><b>Offer 6 &middot; Mulligan Funding &middot; 17-Month</b> <span class="sub">paid off at month 17</span></td><td data-label="Payments made">$315,750</td><td data-label="Cash in hand minus payments" class="neg">&minus;$75,750</td><td data-label="Payoff to close it out">$0</td><td data-label="Interest">$65,750</td><td data-label="Origination fee">$10,000</td><td data-label="All-in cost" class="cost">$75,750</td><td data-label="% of the loan" class="cost">30.3%</td></tr><tr><td data-label="Rank" class="rk">8</td><td data-label="Offer"><b>Offer 8 &middot; Kapitus &middot; 18-Month</b></td><td data-label="Payments made">$320,000</td><td data-label="Cash in hand minus payments" class="neg">&minus;$80,000</td><td data-label="Payoff to close it out">$0</td><td data-label="Interest">$70,000</td><td data-label="Origination fee">$10,000</td><td data-label="All-in cost" class="cost">$80,000</td><td data-label="% of the loan" class="cost">32.0%</td></tr><tr><td data-label="Rank" class="rk">9</td><td data-label="Offer"><b>Offer 9 &middot; iBusiness Funding &middot; 3-Year</b></td><td data-label="Payments made">$167,213</td><td data-label="Cash in hand minus payments" class="pos">$60,080</td><td data-label="Payoff to close it out">$143,450</td><td data-label="Interest">$60,664</td><td data-label="Origination fee">$22,707</td><td data-label="All-in cost" class="cost">$83,370</td><td data-label="% of the loan" class="cost">33.3%</td></tr><tr><td data-label="Rank" class="rk">10</td><td data-label="Offer"><b>Offer 10 &middot; iBusiness Funding &middot; 4-Year</b></td><td data-label="Payments made">$139,321</td><td data-label="Cash in hand minus payments" class="pos">$87,972</td><td data-label="Payoff to close it out">$179,481</td><td data-label="Interest">$68,803</td><td data-label="Origination fee">$22,707</td><td data-label="All-in cost" class="cost">$91,509</td><td data-label="% of the loan" class="cost">36.6%</td></tr><tr><td data-label="Rank" class="rk">11</td><td data-label="Offer"><b>Offer 11 &middot; iBusiness Funding &middot; 5-Year</b></td><td data-label="Payments made">$124,260</td><td data-label="Cash in hand minus payments" class="pos">$103,034</td><td data-label="Payoff to close it out">$201,010</td><td data-label="Interest">$75,270</td><td data-label="Origination fee">$22,707</td><td data-label="All-in cost" class="cost">$97,976</td><td data-label="% of the loan" class="cost">39.2%</td></tr></tbody>
-  </table></div>
-
+  <h2>Bottom line</h2>
+  <div class="bottom"><ul>
+    <li>Can you carry about <b>$24,600 a month</b>? Take <b>RTMI 12-Month</b>. It is the cheapest money here.</li>
+    <li>Need the payment closer to <b>$17,600 a month</b> and plan to pay it off within 18 months? Take <b>RTMI 18-Month</b>.</li>
+    <li>Need the payment under <b>$10,000 a month</b>? Go with <b>iBusiness Funding</b>; the 5-Year is the lowest at $6,903. Compared with RTMI 18-Month, you pay about $15,700 extra in year one for that room.</li>
+  </ul></div>
   </section>
+
   <section class="blk">
-  <h2>What the lower iBusiness Funding payment is worth</h2>
-  <p class="lead">Each iBusiness Funding term compared with Offer 7, RTMI 18-Month ($4,070.51 weekly, about $17,639 a month), the lowest-cost offer that also gives you 18 months. &ldquo;More cash in your business&rdquo; counts the smaller payments and the larger iBusiness fee together.</p>
-  <div class="tw"><table>
-    <thead><tr><th>Offer</th><th>Monthly<br>payment</th><th>Month 12<span class="tn">more cash in your business</span></th><th>Month 12<span class="tn">more all-in cost</span></th><th>Month 18<span class="tn">more cash in your business</span></th><th>Month 18<span class="tn">more all-in cost</span></th></tr></thead>
-    <tbody><tr><td data-label="Offer"><b>Offer 9 &middot; iBusiness Funding &middot; 3-Year</b></td><td data-label="Monthly payment">$9,289.62</td><td data-label="Month 12: more cash in your business">$77,484</td><td data-label="Month 12: more all-in cost">$7,750</td><td data-label="Month 18: more cash in your business">$127,580</td><td data-label="Month 18: more all-in cost">$15,870</td></tr><tr><td data-label="Offer"><b>Offer 10 &middot; iBusiness Funding &middot; 4-Year</b></td><td data-label="Monthly payment">$7,740.08</td><td data-label="Month 12: more cash in your business">$96,079</td><td data-label="Month 12: more all-in cost">$12,086</td><td data-label="Month 18: more cash in your business">$155,472</td><td data-label="Month 18: more all-in cost">$24,009</td></tr><tr><td data-label="Offer"><b>Offer 11 &middot; iBusiness Funding &middot; 5-Year</b></td><td data-label="Monthly payment">$6,903.31</td><td data-label="Month 12: more cash in your business">$106,120</td><td data-label="Month 12: more all-in cost">$15,722</td><td data-label="Month 18: more cash in your business">$170,534</td><td data-label="Month 18: more all-in cost">$30,476</td></tr></tbody>
-  </table></div>
-  <div class="callout">In plain terms: the iBusiness Funding 5-Year leaves about <b>$106,120</b> more working in your business over the first year, and that room costs about <b>$15,722</b> more if you pay it off at month 12. The catch is the payoff: at month 12 you would still owe $219,148 to close it out, versus $97,306 on RTMI 18-Month.</div>
-
+  <h2>Every offer at a glance</h2>
+  <table>
+    <thead><tr><th>Offer</th><th>Payment,<br>about per month</th><th>Total cost if paid<br>off at 12 months</th><th>Total cost if paid<br>off at 18 months</th></tr></thead>
+    <tbody><tr><td data-label="Offer"><b>Offer 1</b> &middot; RTMI &middot; 12-Month</td><td data-label="Payment, about per month">$24,583</td><td data-label="Total cost if paid off at 12 months">$45,000</td><td data-label="Total cost if paid off at 18 months">$45,000 <span class="sub">done at month 12</span></td></tr><tr><td data-label="Offer"><b>Offer 2</b> &middot; Kapitus &middot; 12-Month</td><td data-label="Payment, about per month">$25,523</td><td data-label="Total cost if paid off at 12 months">$62,250</td><td data-label="Total cost if paid off at 18 months">$62,250 <span class="sub">done at month 12</span></td></tr><tr><td data-label="Offer"><b>Offer 3</b> &middot; Mulligan Funding &middot; 12-Month</td><td data-label="Payment, about per month">$25,292</td><td data-label="Total cost if paid off at 12 months">$63,500</td><td data-label="Total cost if paid off at 18 months">$63,500 <span class="sub">done at month 12</span></td></tr><tr><td data-label="Offer"><b>Offer 4</b> &middot; Chedr &middot; 17-Month</td><td data-label="Payment, about per month">$18,973</td><td data-label="Total cost if paid off at 12 months">$66,986</td><td data-label="Total cost if paid off at 18 months">$72,800 <span class="sub">done at month 17</span></td></tr><tr><td data-label="Offer"><b>Offer 5</b> &middot; Chedr &middot; 17-Month</td><td data-label="Payment, about per month">$19,545</td><td data-label="Total cost if paid off at 12 months">$68,047</td><td data-label="Total cost if paid off at 18 months">$74,800 <span class="sub">done at month 17</span></td></tr><tr><td data-label="Offer"><b>Offer 6</b> &middot; Mulligan Funding &middot; 17-Month</td><td data-label="Payment, about per month">$18,490</td><td data-label="Total cost if paid off at 12 months">$69,081</td><td data-label="Total cost if paid off at 18 months">$75,750 <span class="sub">done at month 17</span></td></tr><tr><td data-label="Offer"><b>Offer 7</b> &middot; RTMI &middot; 18-Month</td><td data-label="Payment, about per month">$17,639</td><td data-label="Total cost if paid off at 12 months">$58,972</td><td data-label="Total cost if paid off at 18 months">$67,500</td></tr><tr><td data-label="Offer"><b>Offer 8</b> &middot; Kapitus &middot; 18-Month</td><td data-label="Payment, about per month">$17,793</td><td data-label="Total cost if paid off at 12 months">$70,479</td><td data-label="Total cost if paid off at 18 months">$80,000</td></tr><tr><td data-label="Offer"><b>Offer 9</b> &middot; iBusiness Funding &middot; 3-Year</td><td data-label="Payment, about per month">$9,290</td><td data-label="Total cost if paid off at 12 months">$66,722</td><td data-label="Total cost if paid off at 18 months">$83,370</td></tr><tr><td data-label="Offer"><b>Offer 10</b> &middot; iBusiness Funding &middot; 4-Year</td><td data-label="Payment, about per month">$7,740</td><td data-label="Total cost if paid off at 12 months">$71,059</td><td data-label="Total cost if paid off at 18 months">$91,509</td></tr><tr><td data-label="Offer"><b>Offer 11</b> &middot; iBusiness Funding &middot; 5-Year</td><td data-label="Payment, about per month">$6,903</td><td data-label="Total cost if paid off at 12 months">$74,694</td><td data-label="Total cost if paid off at 18 months">$97,976</td></tr></tbody>
+  </table>
   </section>
+
   <ul class="notes">
-    <li>Weekly offers are measured at the weekly payment that ends each month (52 weekly payments = 12 months, 78 = 18 months). Kapitus figures its payoff month by month.</li>
-    <li>Every figure scales with the loan amount; the percentages stay the same at any amount.</li>
-    <li>Full offer details: <a href="https://businessloans-larry.github.io/BLTermSheets/fig-tree-homes.html">your Fig Tree Homes term sheet</a>.</li>
-    <li>Not a commitment to lend. Final terms are set by each lender at closing.</li>
+    <li>Weekly payments are shown as about-per-month (weekly payment &times; 52 &divide; 12) so they line up with the monthly ones.</li>
+    <li>iBusiness Funding approved $250,000 in your hand, which is a $274,975 loan once its fee is added. It is scaled to a $250,000 loan here to match the others.</li>
+    <li>Full offer details: <a href="https://businessloans-larry.github.io/BLTermSheets/fig-tree-homes.html">your Fig Tree Homes term sheet</a>. Not a commitment to lend; final terms are set by each lender at closing.</li>
   </ul>
   <div class="contact">Questions? Larry Coon &middot; <a href="tel:+18437799063">(843) 779-9063</a> &middot; <a href="mailto:larry@businessloans.com">larry@businessloans.com</a></div>
 </div>
