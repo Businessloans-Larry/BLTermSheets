@@ -40,6 +40,12 @@ h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;}
 .sched-halves table.prepay th,.sched-halves table.prepay td{padding:6px 7px;font-size:12px;}
 .sched-halves table.prepay thead th{white-space:normal;}
 .sched-halves table.prepay td:first-child{white-space:nowrap;}
+/* 12/10 merged monthly amortization (RTMI + iBusiness): one wide table */
+table.prepay.am-wide th,table.prepay.am-wide td{padding:6px 8px;font-size:11.5px;white-space:nowrap;}
+table.prepay.am-wide thead th{white-space:normal;}
+table.prepay.am-wide thead tr+tr th{text-align:right;}
+table.prepay.am-wide td.am-gap{border-left:1px solid var(--line);}
+table.prepay.am-wide tbody tr.am-year td{background:#E8EEF7;color:var(--navy);font-family:Georgia,serif;font-weight:700;text-align:left;font-size:12.5px;}
 @media(max-width:600px){.sched-halves{grid-template-columns:1fr;}}
 .pr-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#05351c;background:var(--green);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle;white-space:nowrap;font-family:'Inter',sans-serif;}
 .xstip-note{font-size:12px;color:#B8860B;margin:7px 0 3px;font-weight:700;}
@@ -263,7 +269,7 @@ footer{margin-top:14px;padding-top:10px;border-top:2px solid var(--line);font-si
     <img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NTguMiA3OC4yIj48ZGVmcz48c3R5bGU+LmNscy0xe2ZpbGw6IzAwMmY2ODt9LmNscy0ye2ZpbGw6IzAwY2Q2Nzt9LmNscy0ze2ZpbGw6IzAwY2RlZjt9LmNscy00e2ZpbGw6IzYwYWZmMDt9PC9zdHlsZT48Y2xpcFBhdGggaWQ9ImxuMSI+PHJlY3QgeD0iLTYiIHk9Ii02IiB3aWR0aD0iMzY2IiBoZWlnaHQ9IjkwIi8+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9ImxuMiI+PHJlY3QgeD0iLTYiIHk9Ijg0IiB3aWR0aD0iMzY2IiBoZWlnaHQ9Ijc2Ii8+PC9jbGlwUGF0aD48L2RlZnM+PGcgY2xpcC1wYXRoPSJ1cmwoI2xuMSkiPjxnPjxnPjxnPjxnPjxnPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTIyLjkyLDMxLjY0SDE2Ljc3VjQyLjgyaDYuMTVBMTEuNzQsMTEuNzQsMCwxLDEsMTEuMTgsNTQuNTZoMFYyNS44MWExMCwxMCwwLDAsMC0xMC0xMEgwVjU0LjU2SDBBMjIuOTIsMjIuOTIsMCwxLDAsMjIuOTIsMzEuNjRaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNMTgsMjYuMDVIMTYuNzdWMjQuODdhMTAsMTAsMCwwLDEsMTAtMTBIMjh2MS4xOEExMCwxMCwwLDAsMSwxOCwyNi4wNVoiLz48cGF0aCBjbGFzcz0iY2xzLTMiIGQ9Ik0xNCwwbC0uODMuODNhMTAsMTAsMCwwLDAsMCwxNC4xNWwuODMuODMuODQtLjgzYTEwLDEwLDAsMCwwLDAtMTQuMTVMMTQsMFoiLz48Zz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0yMjkuMDUsMTUxLjQyYTEuODQsMS44NCwwLDAsMSwxLjg2LTEuODYsMS43OSwxLjc5LDAsMCwxLDEuMzEuNTQsMS44MSwxLjgxLDAsMCwxLC41NCwxLjMyLDEuODYsMS44NiwwLDEsMS0zLjcxLDBaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMjU1LjU2LDE1MC40MWE4LjMyLDguMzIsMCwwLDEtMywyLjM0LDguNjIsOC42MiwwLDAsMS0zLjU5Ljc2LDEwLjE4LDEwLjE4LDAsMCwxLTMuNzktLjcsOC40NCw4LjQ0LDAsMCwxLTMtMS45NSw5LDksMCwwLDEtMS45NC0zLDEwLjYyLDEwLjYyLDAsMCwxLDAtNy41Myw5LDksMCwwLDEsMS45NC0zLDguNDQsOC40NCwwLDAsMSwzLTIsMTAsMTAsMCwwLDEsMy43OS0uNyw4LjMsOC4zLDAsMCwxLDMuNjUuODEsMTAsMTAsMCwwLDEsMywyLjI4bC0xLjg2LDEuNGE3Ljg2LDcuODYsMCwwLDAtMi4yLTEuNzYsNS4zNyw1LjM3LDAsMCwwLTIuNTktLjY0LDcuMTgsNy4xOCwwLDAsMC0yLjk0LjU4LDcsNywwLDAsMC0yLjI0LDEuNTYsNi42MSw2LjYxLDAsMCwwLTEuNDEsMi4zMiw4LjY0LDguNjQsMCwwLDAsMCw1LjY4LDYuNTIsNi41MiwwLDAsMCwxLjQxLDIuMzIsNi45MSw2LjkxLDAsMCwwLDIuMjQsMS41Nyw3LjM0LDcuMzQsMCwwLDAsMi45NC41OCw1LjQyLDUuNDIsMCwwLDAsMi42OC0uNjgsNi44Niw2Ljg2LDAsMCwwLDIuMTEtMS44WiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTI1OS43NywxNDQuMTFhMTAsMTAsMCwwLDEsLjY5LTMuNzYsOS4xNyw5LjE3LDAsMCwxLDEuOTMtMyw4LjU3LDguNTcsMCwwLDEsMy0yLDEwLDEwLDAsMCwxLDMuNzktLjcsOS44OCw5Ljg4LDAsMCwxLDMuNzcuNyw4LjczLDguNzMsMCwwLDEsNC45Miw0LjkzLDEwLjQ4LDEwLjQ4LDAsMCwxLDAsNy41Myw4LjczLDguNzMsMCwwLDEtNC45Miw0LjkzLDEwLjA4LDEwLjA4LDAsMCwxLTMuNzcuNywxMC4xOCwxMC4xOCwwLDAsMS0zLjc5LS43LDguNTcsOC41NywwLDAsMS0zLTEuOTUsOS4xNyw5LjE3LDAsMCwxLTEuOTMtM0ExMCwxMCwwLDAsMSwyNTkuNzcsMTQ0LjExWm0yLjMxLDBhOC4yNiw4LjI2LDAsMCwwLC40OSwyLjg0LDYuNTIsNi41MiwwLDAsMCwxLjQxLDIuMzIsNi44LDYuOCwwLDAsMCwyLjI0LDEuNTcsNy4zNCw3LjM0LDAsMCwwLDIuOTQuNTgsNy4yNiw3LjI2LDAsMCwwLDIuOTMtLjU4LDYuNjIsNi42MiwwLDAsMCwzLjY2LTMuODksOC42NCw4LjY0LDAsMCwwLDAtNS42OCw2LjU2LDYuNTYsMCwwLDAtMy42Ni0zLjg4LDcuMSw3LjEsMCwwLDAtMi45My0uNTgsNy4xOCw3LjE4LDAsMCwwLTIuOTQuNThBNi45Myw2LjkzLDAsMCwwLDI2NCwxMzlhNi42MSw2LjYxLDAsMCwwLTEuNDEsMi4zMkE4LjM1LDguMzUsMCwwLDAsMjYyLjA4LDE0NC4xMVoiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0yODQuMzEsMTQwLjIxYzAtLjMzLDAtLjc0LDAtMS4yMnMwLTEtLjA2LTEuNDUsMC0uOTQtLjA2LTEuMzcsMC0uNzUsMC0xaDIuMzJjMCwuNjcuMDUsMS4zMS4wNiwxLjkzYTUuODgsNS44OCwwLDAsMCwuMSwxLjJoLjExYTYuMjYsNi4yNiwwLDAsMSwyLjMyLTIuNTMsNi43Niw2Ljc2LDAsMCwxLDMuNzktMS4wNyw2LjEzLDYuMTMsMCwwLDEsMy4yNS45MSw1LjIsNS4yLDAsMCwxLDIuMTIsMyw1LjgyLDUuODIsMCwwLDEsMi41My0yLjk0LDcuMiw3LjIsMCwwLDEsMy41NC0uOTMsNy42LDcuNiwwLDAsMSwzLjQuNjYsNS40NCw1LjQ0LDAsMCwxLDIuMDcsMS43Miw2LjQ5LDYuNDksMCwwLDEsMSwyLjQ1LDE0LjIzLDE0LjIzLDAsMCwxLC4yOSwyLjg2VjE1M2gtMi4zMlYxNDIuNTNhMTEuMzQsMTEuMzQsMCwwLDAtLjE5LTIuMTEsNS42NCw1LjY0LDAsMCwwLS42OC0xLjgzLDMuNTIsMy41MiwwLDAsMC0xLjM1LTEuMyw0LjY1LDQuNjUsMCwwLDAtMi4yNi0uNDgsNS4zMyw1LjMzLDAsMCwwLTIuNjcuNiw0LjgxLDQuODEsMCwwLDAtMS42NCwxLjUyLDYuMzgsNi4zOCwwLDAsMC0uODUsMiw5LDksMCwwLDAtLjI1LDIuMDV2MTBoLTIuMzJWMTQyLjNhNy41OSw3LjU5LDAsMCwwLS45MS00LDMsMywwLDAsMC0yLjgtMS41MSw2Ljc1LDYuNzUsMCwwLDAtMi40Mi40NCw1LjI1LDUuMjUsMCwwLDAtMiwxLjM2LDYuNDgsNi40OCwwLDAsMC0xLjMxLDIuMjgsOS43NSw5Ljc1LDAsMCwwLS40OCwzLjIyVjE1M2gtMi4zMloiLz48L2c+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNOTIuMjQsNzdIODEuMzJWNzIuODRhMTUuMzYsMTUuMzYsMCwwLDEtMTEuMTgsNC42NCwxNC40NywxNC40NywwLDAsMS0xMC41OC00QzU2LDY5LjkxLDU1LDY1LjcsNTUsNjAuOFYzMi4xNkg2Ni4xOFY1OS4yNWMwLDYuMTEsMy44Nyw4LjE3LDcuNCw4LjE3czcuNDgtMi4wNiw3LjQ4LTguMTdWMzIuMTZIOTIuMjRaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTM4LjQyLDM2Ljg5bC02Ljg4LDdjLTIuNTgtMi4zMy02LjQ1LTMtMTAuNC0zLTQuNDgsMC02LjM3LDIuMDYtNi4zNyw0LjNzMS4yOSwzLjUyLDQuNjUsMy44N2w3LC42OGM4Ljg2Ljg2LDEzLjMzLDUuNTEsMTMuMzMsMTMuMTYsMCw5Ljg5LTguNDMsMTQuNjItMTksMTQuNjItNy4wNSwwLTEzLjMzLS43Ny0xOS4wOS02LjQ1TDEwOSw2My43MmMzLjYxLDMuNyw4LjUxLDQuMjIsMTEuOTUsNC4yMiwzLjg3LDAsNy45Mi0xLjI5LDcuOTItNC42NSwwLTIuMjMtMS4xMi0zLjc4LTQuNzMtNC4xM2wtNy4wNi0uNjhDMTA5LDU3LjcsMTA0LDU0LjE4LDEwNCw0NS45MmMwLTkuMzcsOC4xNy0xNC4yOCwxNy4yOS0xNC4yOEMxMjguMzYsMzEuNjQsMTM0LjEyLDMyLjkzLDEzOC40MiwzNi44OVoiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xNjEuNzMsMjQuNTFIMTUwLjI5VjE1LjM5aDExLjQ0Wk0xNjEuNjQsNzdIMTUwLjQ2VjMzLjQ1aDExLjE4WiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTIwOC4wOCwzNS42YzMuNjEsMy43LDQuNTYsNy44Myw0LjU2LDEyLjczVjc3SDIwMS40NlY0OS44OGMwLTYuMTEtMy43OS04LjE3LTcuNC04LjE3cy03LjQ4LDIuMDYtNy40OCw4LjE3Vjc3SDE3NS40VjMyLjE2aDEwLjkydjQuMTNhMTUuMzMsMTUuMzMsMCwwLDEsMTEuMTgtNC42NUMyMDIsMzEuNjQsMjA1LjU5LDMzLDIwOC4wOCwzNS42WiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTI2Mi43OCw1My4zMnY0LjczaC0yOGMwLDUuODQsMy40NCwxMCw5LjgsMTAsNC45MSwwLDcuMzEtMS40NiwxMC4wNy00LjIxbDYuODgsNi42MmMtNC41Niw0LjY0LTksNy0xNyw3LTEwLjY3LDAtMjAuNzMtNC44MS0yMC43My0yMywwLTE0LjYyLDcuOTEtMjIuODgsMTkuNTItMjIuODhDMjU1LjcyLDMxLjY0LDI2Mi43OCw0MC41OSwyNjIuNzgsNTMuMzJabS0yNy4wOS03Ljc0YTEwLjg5LDEwLjg5LDAsMCwwLS45NSw0LjgxaDE2Ljk0YTEwLjg5LDEwLjg5LDAsMCwwLS45NC00LjgxLDguNDEsOC40MSwwLDAsMC0xNS4wNSwwWiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTMwNi43MiwzNi44OWwtNi44OCw3Yy0yLjU4LTIuMzMtNi40NS0zLTEwLjQtMy00LjQ4LDAtNi4zNywyLjA2LTYuMzcsNC4zczEuMjksMy41Miw0LjY1LDMuODdsNywuNjhjOC44Ni44NiwxMy4zMyw1LjUxLDEzLjMzLDEzLjE2LDAsOS44OS04LjQzLDE0LjYyLTE5LDE0LjYyLTcsMC0xMy4zMy0uNzctMTkuMDktNi40NWw3LjMxLTcuMzFjMy42MSwzLjcsOC41MSw0LjIyLDExLjk1LDQuMjIsMy44NywwLDcuOTItMS4yOSw3LjkyLTQuNjUsMC0yLjIzLTEuMTItMy43OC00LjczLTQuMTNsLTcuMDYtLjY4Yy04LjA4LS43OC0xMy4wNy00LjMtMTMuMDctMTIuNTYsMC05LjM3LDguMTctMTQuMjgsMTcuMjktMTQuMjhDMjk2LjY2LDMxLjY0LDMwMi40MiwzMi45MywzMDYuNzIsMzYuODlaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMzUxLjEsMzYuODlsLTYuODgsN2MtMi41OC0yLjMzLTYuNDUtMy0xMC40MS0zLTQuNDcsMC02LjM2LDIuMDYtNi4zNiw0LjNzMS4yOSwzLjUyLDQuNjQsMy44N2w3LjA1LjY4YzguODYuODYsMTMuMzMsNS41MSwxMy4zMywxMy4xNiwwLDkuODktOC40MywxNC42Mi0xOSwxNC42Mi03LjA2LDAtMTMuMzMtLjc3LTE5LjA5LTYuNDVsNy4zLTcuMzFjMy42MiwzLjcsOC41Miw0LjIyLDEyLDQuMjIsMy44NywwLDcuOTEtMS4yOSw3LjkxLTQuNjUsMC0yLjIzLTEuMTItMy43OC00LjczLTQuMTNsLTcuMDUtLjY4Yy04LjA5LS43OC0xMy4wNy00LjMtMTMuMDctMTIuNTYsMC05LjM3LDguMTctMTQuMjgsMTcuMjgtMTQuMjhDMzQxLDMxLjY0LDM0Ni44LDMyLjkzLDM1MS4xLDM2Ljg5WiIvPjxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTI0LjczLDEzOS41NWMwLDIuNjYsMS4xMiw0LDQsNEgzM3Y5LjQ2SDI2LjYyYy05LjIsMC0xMy4wNy02LjM2LTEzLjA3LTEyLjgxVjkxLjgySDI0LjczWiIvPjxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTczLjMyLDE0OC4wNmMtMi44NCwyLjkzLTcuMzEsNS41MS0xMy45Myw1LjUxcy0xMS0yLjU4LTEzLjg0LTUuNTFjLTQtNC4zLTUuMDgtOS4zNy01LjA4LTE3LjQ2czEtMTMuMDcsNS4wOC0xNy4zN2MyLjgzLTIuOTIsNy4yMi01LjUsMTMuODQtNS41czExLjA5LDIuNDksMTMuOTMsNS41YzQsNC4zLDUuMDgsOS4yOSw1LjA4LDE3LjM3Uzc3LjQ1LDE0My44NSw3My4zMiwxNDguMDZabS04LjY4LTI4LjI5YTcuMDcsNy4wNywwLDAsMC01LjI1LTIsNyw3LDAsMCwwLTUuMTYsMmMtMi4zMiwyLjI0LTIuNTgsNi4yOC0yLjU4LDEwLjgzcy4yNiw4LjY5LDIuNTgsMTAuOTNhNyw3LDAsMCwwLDUuMTYsMiw3LjA3LDcuMDcsMCwwLDAsNS4yNS0yYzIuMzItMi4yNCwyLjU4LTYuMjgsMi41OC0xMC45M1M2NywxMjIsNjQuNjQsMTE5Ljc3WiIvPjxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTEyNC4yMywxMjMuNTV2MjkuNUgxMTMuMzF2LTMuODdjLTMsMy01Ljg0LDQuMy0xMSw0LjNzLTguODYtMS4zOC0xMS40NC00YTE0LjMzLDE0LjMzLDAsMCwxLTMuNy0xMC4wNmMwLTcuMTMsNC45LTEzLDE1LjQ4LTEzaDEwLjR2LTIuMjRjMC00LjktMi40LTctOC4zNC03LTQsMC02LjE5LDEuMTItOC42LDMuODdsLTctN2M0LjM5LTQuODEsOC42LTYuMzYsMTYuMDgtNi4zNkMxMTcuNzgsMTA3LjczLDEyNC4yMywxMTMuMDYsMTI0LjIzLDEyMy41NVptLTE5LjY5LDEwLjU4Yy00LjQ3LDAtNi42MiwxLjgxLTYuNjIsNS4xNiwwLDMuMSwyLjE1LDUuMDcsNi43OSw1LjA3LDIuNzYsMCw0LjczLS4zNCw2LjYyLTIuMTUsMS4yOS0xLjExLDEuNzItMi44MywxLjcyLTUuNjd2LTIuNDFaIi8+PHBhdGggY2xhc3M9ImNscy00IiBkPSJNMTcwLjI0LDExMS42OWMzLjYyLDMuNjksNC41Niw3LjgyLDQuNTYsMTIuNzJ2MjguNjRIMTYzLjYyVjEyNmMwLTYuMS0zLjc4LTguMTctNy4zOS04LjE3cy03LjQ5LDIuMDctNy40OSw4LjE3djI3LjA5SDEzNy41NnYtNDQuOGgxMC45M3Y0LjEyYTE1LjM0LDE1LjM0LDAsMCwxLDExLjE4LTQuNjRDMTY0LjE0LDEwNy43MywxNjcuNzUsMTA5LjExLDE3MC4yNCwxMTEuNjlaIi8+PHBhdGggY2xhc3M9ImNscy00IiBkPSJNMjIwLjQ3LDExM2wtNi44OCw3Yy0yLjU4LTIuMzItNi40NS0zLTEwLjQxLTMtNC40NywwLTYuMzYsMi4wNy02LjM2LDQuM3MxLjI5LDMuNTMsNC42NCwzLjg3bDcsLjY5YzguODYuODYsMTMuMzMsNS41LDEzLjMzLDEzLjE2LDAsOS44OS04LjQyLDE0LjYyLTE5LDE0LjYyLTcuMDUsMC0xMy4zMy0uNzgtMTkuMDktNi40NWw3LjMxLTcuMzFjMy42MSwzLjY5LDguNTEsNC4yMSwxMS45NSw0LjIxLDMuODcsMCw3LjkxLTEuMjksNy45MS00LjY0LDAtMi4yNC0xLjEyLTMuNzktNC43My00LjEzbC03LjA1LS42OWMtOC4wOC0uNzctMTMuMDctNC4zLTEzLjA3LTEyLjU1LDAtOS4zOCw4LjE3LTE0LjI4LDE3LjI4LTE0LjI4QzIxMC40MSwxMDcuNzMsMjE2LjE3LDEwOSwyMjAuNDcsMTEzWiIvPjwvZz48L2c+PC9nPjwvZz48L2c+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM0Ni45MiAtNzYuMSkiIGNsaXAtcGF0aD0idXJsKCNsbjIpIj48Zz48Zz48Zz48Zz48Zz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0yMi45MiwzMS42NEgxNi43N1Y0Mi44Mmg2LjE1QTExLjc0LDExLjc0LDAsMSwxLDExLjE4LDU0LjU2aDBWMjUuODFhMTAsMTAsMCwwLDAtMTAtMTBIMFY1NC41NkgwQTIyLjkyLDIyLjkyLDAsMSwwLDIyLjkyLDMxLjY0WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTE4LDI2LjA1SDE2Ljc3VjI0Ljg3YTEwLDEwLDAsMCwxLDEwLTEwSDI4djEuMThBMTAsMTAsMCwwLDEsMTgsMjYuMDVaIi8+PHBhdGggY2xhc3M9ImNscy0zIiBkPSJNMTQsMGwtLjgzLjgzYTEwLDEwLDAsMCwwLDAsMTQuMTVsLjgzLjgzLjg0LS44M2ExMCwxMCwwLDAsMCwwLTE0LjE1TDE0LDBaIi8+PGc+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMjI5LjA1LDE1MS40MmExLjg0LDEuODQsMCwwLDEsMS44Ni0xLjg2LDEuNzksMS43OSwwLDAsMSwxLjMxLjU0LDEuODEsMS44MSwwLDAsMSwuNTQsMS4zMiwxLjg2LDEuODYsMCwxLDEtMy43MSwwWiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTI1NS41NiwxNTAuNDFhOC4zMiw4LjMyLDAsMCwxLTMsMi4zNCw4LjYyLDguNjIsMCwwLDEtMy41OS43NiwxMC4xOCwxMC4xOCwwLDAsMS0zLjc5LS43LDguNDQsOC40NCwwLDAsMS0zLTEuOTUsOSw5LDAsMCwxLTEuOTQtMywxMC42MiwxMC42MiwwLDAsMSwwLTcuNTMsOSw5LDAsMCwxLDEuOTQtMyw4LjQ0LDguNDQsMCwwLDEsMy0yLDEwLDEwLDAsMCwxLDMuNzktLjcsOC4zLDguMywwLDAsMSwzLjY1LjgxLDEwLDEwLDAsMCwxLDMsMi4yOGwtMS44NiwxLjRhNy44Niw3Ljg2LDAsMCwwLTIuMi0xLjc2LDUuMzcsNS4zNywwLDAsMC0yLjU5LS42NCw3LjE4LDcuMTgsMCwwLDAtMi45NC41OCw3LDcsMCwwLDAtMi4yNCwxLjU2LDYuNjEsNi42MSwwLDAsMC0xLjQxLDIuMzIsOC42NCw4LjY0LDAsMCwwLDAsNS42OCw2LjUyLDYuNTIsMCwwLDAsMS40MSwyLjMyLDYuOTEsNi45MSwwLDAsMCwyLjI0LDEuNTcsNy4zNCw3LjM0LDAsMCwwLDIuOTQuNTgsNS40Miw1LjQyLDAsMCwwLDIuNjgtLjY4LDYuODYsNi44NiwwLDAsMCwyLjExLTEuOFoiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0yNTkuNzcsMTQ0LjExYTEwLDEwLDAsMCwxLC42OS0zLjc2LDkuMTcsOS4xNywwLDAsMSwxLjkzLTMsOC41Nyw4LjU3LDAsMCwxLDMtMiwxMCwxMCwwLDAsMSwzLjc5LS43LDkuODgsOS44OCwwLDAsMSwzLjc3LjcsOC43Myw4LjczLDAsMCwxLDQuOTIsNC45MywxMC40OCwxMC40OCwwLDAsMSwwLDcuNTMsOC43Myw4LjczLDAsMCwxLTQuOTIsNC45MywxMC4wOCwxMC4wOCwwLDAsMS0zLjc3LjcsMTAuMTgsMTAuMTgsMCwwLDEtMy43OS0uNyw4LjU3LDguNTcsMCwwLDEtMy0xLjk1LDkuMTcsOS4xNywwLDAsMS0xLjkzLTNBMTAsMTAsMCwwLDEsMjU5Ljc3LDE0NC4xMVptMi4zMSwwYTguMjYsOC4yNiwwLDAsMCwuNDksMi44NCw2LjUyLDYuNTIsMCwwLDAsMS40MSwyLjMyLDYuOCw2LjgsMCwwLDAsMi4yNCwxLjU3LDcuMzQsNy4zNCwwLDAsMCwyLjk0LjU4LDcuMjYsNy4yNiwwLDAsMCwyLjkzLS41OCw2LjYyLDYuNjIsMCwwLDAsMy42Ni0zLjg5LDguNjQsOC42NCwwLDAsMCwwLTUuNjgsNi41Niw2LjU2LDAsMCwwLTMuNjYtMy44OCw3LjEsNy4xLDAsMCwwLTIuOTMtLjU4LDcuMTgsNy4xOCwwLDAsMC0yLjk0LjU4QTYuOTMsNi45MywwLDAsMCwyNjQsMTM5YTYuNjEsNi42MSwwLDAsMC0xLjQxLDIuMzJBOC4zNSw4LjM1LDAsMCwwLDI2Mi4wOCwxNDQuMTFaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMjg0LjMxLDE0MC4yMWMwLS4zMywwLS43NCwwLTEuMjJzMC0xLS4wNi0xLjQ1LDAtLjk0LS4wNi0xLjM3LDAtLjc1LDAtMWgyLjMyYzAsLjY3LjA1LDEuMzEuMDYsMS45M2E1Ljg4LDUuODgsMCwwLDAsLjEsMS4yaC4xMWE2LjI2LDYuMjYsMCwwLDEsMi4zMi0yLjUzLDYuNzYsNi43NiwwLDAsMSwzLjc5LTEuMDcsNi4xMyw2LjEzLDAsMCwxLDMuMjUuOTEsNS4yLDUuMiwwLDAsMSwyLjEyLDMsNS44Miw1LjgyLDAsMCwxLDIuNTMtMi45NCw3LjIsNy4yLDAsMCwxLDMuNTQtLjkzLDcuNiw3LjYsMCwwLDEsMy40LjY2LDUuNDQsNS40NCwwLDAsMSwyLjA3LDEuNzIsNi40OSw2LjQ5LDAsMCwxLDEsMi40NSwxNC4yMywxNC4yMywwLDAsMSwuMjksMi44NlYxNTNoLTIuMzJWMTQyLjUzYTExLjM0LDExLjM0LDAsMCwwLS4xOS0yLjExLDUuNjQsNS42NCwwLDAsMC0uNjgtMS44MywzLjUyLDMuNTIsMCwwLDAtMS4zNS0xLjMsNC42NSw0LjY1LDAsMCwwLTIuMjYtLjQ4LDUuMzMsNS4zMywwLDAsMC0yLjY3LjYsNC44MSw0LjgxLDAsMCwwLTEuNjQsMS41Miw2LjM4LDYuMzgsMCwwLDAtLjg1LDIsOSw5LDAsMCwwLS4yNSwyLjA1djEwaC0yLjMyVjE0Mi4zYTcuNTksNy41OSwwLDAsMC0uOTEtNCwzLDMsMCwwLDAtMi44LTEuNTEsNi43NSw2Ljc1LDAsMCwwLTIuNDIuNDQsNS4yNSw1LjI1LDAsMCwwLTIsMS4zNiw2LjQ4LDYuNDgsMCwwLDAtMS4zMSwyLjI4LDkuNzUsOS43NSwwLDAsMC0uNDgsMy4yMlYxNTNoLTIuMzJaIi8+PC9nPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTkyLjI0LDc3SDgxLjMyVjcyLjg0YTE1LjM2LDE1LjM2LDAsMCwxLTExLjE4LDQuNjQsMTQuNDcsMTQuNDcsMCwwLDEtMTAuNTgtNEM1Niw2OS45MSw1NSw2NS43LDU1LDYwLjhWMzIuMTZINjYuMThWNTkuMjVjMCw2LjExLDMuODcsOC4xNyw3LjQsOC4xN3M3LjQ4LTIuMDYsNy40OC04LjE3VjMyLjE2SDkyLjI0WiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTEzOC40MiwzNi44OWwtNi44OCw3Yy0yLjU4LTIuMzMtNi40NS0zLTEwLjQtMy00LjQ4LDAtNi4zNywyLjA2LTYuMzcsNC4zczEuMjksMy41Miw0LjY1LDMuODdsNywuNjhjOC44Ni44NiwxMy4zMyw1LjUxLDEzLjMzLDEzLjE2LDAsOS44OS04LjQzLDE0LjYyLTE5LDE0LjYyLTcuMDUsMC0xMy4zMy0uNzctMTkuMDktNi40NUwxMDksNjMuNzJjMy42MSwzLjcsOC41MSw0LjIyLDExLjk1LDQuMjIsMy44NywwLDcuOTItMS4yOSw3LjkyLTQuNjUsMC0yLjIzLTEuMTItMy43OC00LjczLTQuMTNsLTcuMDYtLjY4QzEwOSw1Ny43LDEwNCw1NC4xOCwxMDQsNDUuOTJjMC05LjM3LDguMTctMTQuMjgsMTcuMjktMTQuMjhDMTI4LjM2LDMxLjY0LDEzNC4xMiwzMi45MywxMzguNDIsMzYuODlaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTYxLjczLDI0LjUxSDE1MC4yOVYxNS4zOWgxMS40NFpNMTYxLjY0LDc3SDE1MC40NlYzMy40NWgxMS4xOFoiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0yMDguMDgsMzUuNmMzLjYxLDMuNyw0LjU2LDcuODMsNC41NiwxMi43M1Y3N0gyMDEuNDZWNDkuODhjMC02LjExLTMuNzktOC4xNy03LjQtOC4xN3MtNy40OCwyLjA2LTcuNDgsOC4xN1Y3N0gxNzUuNFYzMi4xNmgxMC45MnY0LjEzYTE1LjMzLDE1LjMzLDAsMCwxLDExLjE4LTQuNjVDMjAyLDMxLjY0LDIwNS41OSwzMywyMDguMDgsMzUuNloiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0yNjIuNzgsNTMuMzJ2NC43M2gtMjhjMCw1Ljg0LDMuNDQsMTAsOS44LDEwLDQuOTEsMCw3LjMxLTEuNDYsMTAuMDctNC4yMWw2Ljg4LDYuNjJjLTQuNTYsNC42NC05LDctMTcsNy0xMC42NywwLTIwLjczLTQuODEtMjAuNzMtMjMsMC0xNC42Miw3LjkxLTIyLjg4LDE5LjUyLTIyLjg4QzI1NS43MiwzMS42NCwyNjIuNzgsNDAuNTksMjYyLjc4LDUzLjMyWm0tMjcuMDktNy43NGExMC44OSwxMC44OSwwLDAsMC0uOTUsNC44MWgxNi45NGExMC44OSwxMC44OSwwLDAsMC0uOTQtNC44MSw4LjQxLDguNDEsMCwwLDAtMTUuMDUsMFoiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0zMDYuNzIsMzYuODlsLTYuODgsN2MtMi41OC0yLjMzLTYuNDUtMy0xMC40LTMtNC40OCwwLTYuMzcsMi4wNi02LjM3LDQuM3MxLjI5LDMuNTIsNC42NSwzLjg3bDcsLjY4YzguODYuODYsMTMuMzMsNS41MSwxMy4zMywxMy4xNiwwLDkuODktOC40MywxNC42Mi0xOSwxNC42Mi03LDAtMTMuMzMtLjc3LTE5LjA5LTYuNDVsNy4zMS03LjMxYzMuNjEsMy43LDguNTEsNC4yMiwxMS45NSw0LjIyLDMuODcsMCw3LjkyLTEuMjksNy45Mi00LjY1LDAtMi4yMy0xLjEyLTMuNzgtNC43My00LjEzbC03LjA2LS42OGMtOC4wOC0uNzgtMTMuMDctNC4zLTEzLjA3LTEyLjU2LDAtOS4zNyw4LjE3LTE0LjI4LDE3LjI5LTE0LjI4QzI5Ni42NiwzMS42NCwzMDIuNDIsMzIuOTMsMzA2LjcyLDM2Ljg5WiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTM1MS4xLDM2Ljg5bC02Ljg4LDdjLTIuNTgtMi4zMy02LjQ1LTMtMTAuNDEtMy00LjQ3LDAtNi4zNiwyLjA2LTYuMzYsNC4zczEuMjksMy41Miw0LjY0LDMuODdsNy4wNS42OGM4Ljg2Ljg2LDEzLjMzLDUuNTEsMTMuMzMsMTMuMTYsMCw5Ljg5LTguNDMsMTQuNjItMTksMTQuNjItNy4wNiwwLTEzLjMzLS43Ny0xOS4wOS02LjQ1bDcuMy03LjMxYzMuNjIsMy43LDguNTIsNC4yMiwxMiw0LjIyLDMuODcsMCw3LjkxLTEuMjksNy45MS00LjY1LDAtMi4yMy0xLjEyLTMuNzgtNC43My00LjEzbC03LjA1LS42OGMtOC4wOS0uNzgtMTMuMDctNC4zLTEzLjA3LTEyLjU2LDAtOS4zNyw4LjE3LTE0LjI4LDE3LjI4LTE0LjI4QzM0MSwzMS42NCwzNDYuOCwzMi45MywzNTEuMSwzNi44OVoiLz48cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0yNC43MywxMzkuNTVjMCwyLjY2LDEuMTIsNCw0LDRIMzN2OS40NkgyNi42MmMtOS4yLDAtMTMuMDctNi4zNi0xMy4wNy0xMi44MVY5MS44MkgyNC43M1oiLz48cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik03My4zMiwxNDguMDZjLTIuODQsMi45My03LjMxLDUuNTEtMTMuOTMsNS41MXMtMTEtMi41OC0xMy44NC01LjUxYy00LTQuMy01LjA4LTkuMzctNS4wOC0xNy40NnMxLTEzLjA3LDUuMDgtMTcuMzdjMi44My0yLjkyLDcuMjItNS41LDEzLjg0LTUuNXMxMS4wOSwyLjQ5LDEzLjkzLDUuNWM0LDQuMyw1LjA4LDkuMjksNS4wOCwxNy4zN1M3Ny40NSwxNDMuODUsNzMuMzIsMTQ4LjA2Wm0tOC42OC0yOC4yOWE3LjA3LDcuMDcsMCwwLDAtNS4yNS0yLDcsNywwLDAsMC01LjE2LDJjLTIuMzIsMi4yNC0yLjU4LDYuMjgtMi41OCwxMC44M3MuMjYsOC42OSwyLjU4LDEwLjkzYTcsNywwLDAsMCw1LjE2LDIsNy4wNyw3LjA3LDAsMCwwLDUuMjUtMmMyLjMyLTIuMjQsMi41OC02LjI4LDIuNTgtMTAuOTNTNjcsMTIyLDY0LjY0LDExOS43N1oiLz48cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0xMjQuMjMsMTIzLjU1djI5LjVIMTEzLjMxdi0zLjg3Yy0zLDMtNS44NCw0LjMtMTEsNC4zcy04Ljg2LTEuMzgtMTEuNDQtNGExNC4zMywxNC4zMywwLDAsMS0zLjctMTAuMDZjMC03LjEzLDQuOS0xMywxNS40OC0xM2gxMC40di0yLjI0YzAtNC45LTIuNC03LTguMzQtNy00LDAtNi4xOSwxLjEyLTguNiwzLjg3bC03LTdjNC4zOS00LjgxLDguNi02LjM2LDE2LjA4LTYuMzZDMTE3Ljc4LDEwNy43MywxMjQuMjMsMTEzLjA2LDEyNC4yMywxMjMuNTVabS0xOS42OSwxMC41OGMtNC40NywwLTYuNjIsMS44MS02LjYyLDUuMTYsMCwzLjEsMi4xNSw1LjA3LDYuNzksNS4wNywyLjc2LDAsNC43My0uMzQsNi42Mi0yLjE1LDEuMjktMS4xMSwxLjcyLTIuODMsMS43Mi01LjY3di0yLjQxWiIvPjxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTE3MC4yNCwxMTEuNjljMy42MiwzLjY5LDQuNTYsNy44Miw0LjU2LDEyLjcydjI4LjY0SDE2My42MlYxMjZjMC02LjEtMy43OC04LjE3LTcuMzktOC4xN3MtNy40OSwyLjA3LTcuNDksOC4xN3YyNy4wOUgxMzcuNTZ2LTQ0LjhoMTAuOTN2NC4xMmExNS4zNCwxNS4zNCwwLDAsMSwxMS4xOC00LjY0QzE2NC4xNCwxMDcuNzMsMTY3Ljc1LDEwOS4xMSwxNzAuMjQsMTExLjY5WiIvPjxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTIyMC40NywxMTNsLTYuODgsN2MtMi41OC0yLjMyLTYuNDUtMy0xMC40MS0zLTQuNDcsMC02LjM2LDIuMDctNi4zNiw0LjNzMS4yOSwzLjUzLDQuNjQsMy44N2w3LC42OWM4Ljg2Ljg2LDEzLjMzLDUuNSwxMy4zMywxMy4xNiwwLDkuODktOC40MiwxNC42Mi0xOSwxNC42Mi03LjA1LDAtMTMuMzMtLjc4LTE5LjA5LTYuNDVsNy4zMS03LjMxYzMuNjEsMy42OSw4LjUxLDQuMjEsMTEuOTUsNC4yMSwzLjg3LDAsNy45MS0xLjI5LDcuOTEtNC42NCwwLTIuMjQtMS4xMi0zLjc5LTQuNzMtNC4xM2wtNy4wNS0uNjljLTguMDgtLjc3LTEzLjA3LTQuMy0xMy4wNy0xMi41NSwwLTkuMzgsOC4xNy0xNC4yOCwxNy4yOC0xNC4yOEMyMTAuNDEsMTA3LjczLDIxNi4xNywxMDksMjIwLjQ3LDExM1oiLz48L2c+PC9nPjwvZz48L2c+PC9nPjwvZz48L3N2Zz4=" alt="BusinessLoans.com"/>
     <div class="cover-header-meta">
       <strong>FUNDING TERM SHEET</strong><br/>
-      Prepared December 10, 2026 at 11:37 AM EST<br/>
+      Prepared December 10, 2026 at 11:42 AM EST<br/>
       Illustration only — see disclosure
     </div>
   </header>
@@ -366,7 +372,6 @@ footer{margin-top:14px;padding-top:10px;border-top:2px solid var(--line);font-si
   <div class="closing">
     <h3>iBusiness Funding &mdash; Stipulations / Closing Requirements</h3>
     <ul>
-      <li>Signed iBusiness Funding offer</li>
       <li>Color photo of each guarantor&rsquo;s ID</li>
       <li>Selfie of each guarantor holding their ID</li>
       <li>2025 business tax return</li>
@@ -407,7 +412,7 @@ footer{margin-top:14px;padding-top:10px;border-top:2px solid var(--line);font-si
      saved = payback - payoff; payoff+saved MUST equal payback on every row.
      NEVER show buy/sell/factor rate, commission, or APR.
    - Stips: the two .closing blocks (page) + the two arrays inside downloadPDF().
-   - Timestamp: replace December 10, 2026 at 11:37 AM EST with the real "Month D, YYYY at H:MM AM/PM EDT".
+   - Timestamp: replace December 10, 2026 at 11:42 AM EST with the real "Month D, YYYY at H:MM AM/PM EDT".
    - Tracker `deal` = merchant name (fires the open-alert email).
    See references/patterns.md for groups, month-payoff schedules, the side-by-side
    detail grid, MCA amortization, and the price-reduced strikethrough.
@@ -430,7 +435,7 @@ var OFFERS = [
      Larry: show it as 100% prepay. Term not on the screen; Larry picked 12 months -> 52 weekly, payment = payback / 52
      rounded to the cent ($5,673.08 at $250K). Schedule rebuilt in-page (rt12, equal payments, rate solved). */
   { name:"RTMI", advance:300000, factor:1.18, weekly:6807.69,  /* 12/8 2:36 PM Larry "update rtmi to 300": $300K max, $354,000 payback */ nPay:"52", term:"12", termLabel:"12-Month", evenPay:true,
-    origPct:0, origLabel:"0%", processing:0, position:"1st", forgive:"100% of remaining interest waived", schedKey:"rt12", schedWeeks:true,
+    origPct:0, origLabel:"0%", processing:0, position:"1st", forgive:"100% of remaining interest waived", schedKey:"rt12", schedWeeks:true, amortMerge:true,
     payoffNote:"RTMI waives 100% of the remaining interest: the payoff is the principal still owed after that week&rsquo;s payment." },
   /* Kapitus 12-mo REPRICED (Larry 12/7 1:35 PM screenshot: $400,000, turn 12, buy 1.184, 8% commission, factor 1.264,
      fixed $9,731 weekly, 2.5% fee, 100% early payoff discount) -> "do the cross out and move it up to the main offer
@@ -479,7 +484,7 @@ var OFFERS = [
      commission, never shown), $317,500 payback, $0 upfront fees, 1st position, 25% IF on the portal; Larry: 100% prepay.
      Schedule rt18 rebuilt in-page like rt12 (last payment trued to the payback). */
   { name:"RTMI", advance:300000, factor:1.27, weekly:4884.62,  /* 12/8 2:36 PM Larry "update rtmi to 300": $300K max, $381,000 payback */ nPay:"78", term:"18", termLabel:"18-Month", evenPay:true,
-    origPct:0, origLabel:"0%", processing:0, position:"1st", forgive:"100% of remaining interest waived", schedKey:"rt18", schedWeeks:true,
+    origPct:0, origLabel:"0%", processing:0, position:"1st", forgive:"100% of remaining interest waived", schedKey:"rt18", schedWeeks:true, amortMerge:true,
     payoffNote:"RTMI waives 100% of the remaining interest: the payoff is the principal still owed after that week&rsquo;s payment." },
   /* 12/8 Kapitus exception (approved in CC): $350K, 1.24 buy, 18 months, 4% orig fee, 100% EPD CB, weekly, 8 pts quoted.
      Larry: "add this at 4 pts at kap" -> sell 1.28 (never shown): $448,000 payback, kapCeil $5,749 x 78 (18 x 4.33 = 77.94).
@@ -492,10 +497,10 @@ var OFFERS = [
      (1 point per step down from the 60-mo 21.99%), same $250K net and 9.99% fee financed on top (assumed; not stated).
      Placed before the 60-mo so the offers read 9, 10, 11 down the 3/4/5-Year bands. */
   { name:"iBusiness Funding", advance:274975, rate:0.1999, weekly:0, nPay:"36", term:"36", termLabel:"3-Year", termYears:true,
-    freq:"monthly", noPayback:true, feeOnTop:true, origPct:0.0999, origLabel:"9.99%", processing:0, position:"",
+    freq:"monthly", noPayback:true, feeOnTop:true, origPct:0.0999, origLabel:"9.99%", processing:0, position:"", amortMerge:true,
     forgive:"100% of remaining interest waived" },
   { name:"iBusiness Funding", advance:274975, rate:0.2099, weekly:0, nPay:"48", term:"48", termLabel:"4-Year", termYears:true,
-    freq:"monthly", noPayback:true, feeOnTop:true, origPct:0.0999, origLabel:"9.99%", processing:0, position:"",
+    freq:"monthly", noPayback:true, feeOnTop:true, origPct:0.0999, origLabel:"9.99%", processing:0, position:"", amortMerge:true,
     forgive:"100% of remaining interest waived" },
   /* 12/10 iBusiness Funding approval email (partnerapp@ibusinessfunding.com, "OFFER DETAILS!! - FIG TREE HOMES, LLC - APP-892071"),
      Larry: "add this as a new offer and name the lender". Net $250,000, origination 9.99% of net = $24,975 financed on top,
@@ -503,7 +508,7 @@ var OFFERS = [
      21.99% per the iBusiness standing rule). iBusiness rules: amount box = net deposited, fee loaned then withheld, NO total
      repayment, term in years. No early-payoff terms in the email, so none shown. */
   { name:"iBusiness Funding", advance:274975, rate:0.2199, weekly:7593, nPay:"60", term:"60", termLabel:"5-Year", termYears:true,
-    freq:"monthly", noPayback:true, feeOnTop:true, origPct:0.0999, origLabel:"9.99%", processing:0, position:"",
+    freq:"monthly", noPayback:true, feeOnTop:true, origPct:0.0999, origLabel:"9.99%", processing:0, position:"", amortMerge:true,
     forgive:"100% of remaining interest waived" }  /* Larry 12/10: "its 100%PP" */
   /* Kapitus 9-mo (1.298) and 13-mo (1.386) comparison offers REMOVED 12/7 2:15 PM (Larry: "remove the 9 and 13 month offers"). */
 ];
@@ -519,8 +524,8 @@ var STIPS_C = ["Signed Chedr loan agreement", "Driver's license", "Voided check"
   "Business tax returns", "Accounts receivable report"];  /* Larry 12/7: "just the basics + tax return and ar" */
 /* RTMI portal stips 12/8 (the "revenue mostly from WIRE TRANSFER CREDIT ??" line is RTMI's underwriting question, not a document; left off) */
 var STIPS_D = ["Signed RTMI loan agreement", "Driver's license", "Voided check", "Bank verification", "Most recent tax return"];
-/* iBusiness Funding approval email 12/10 ("additional documents needed to fund" + the signed offer it asks for) */
-var STIPS_E = ["Signed iBusiness Funding offer", "Color photo of each guarantor's ID", "Selfie of each guarantor holding their ID",
+/* iBusiness Funding approval email 12/10, "additional documents needed to fund" exactly as Larry re-sent them (12/10 11:42 AM) */
+var STIPS_E = ["Color photo of each guarantor's ID", "Selfie of each guarantor holding their ID",
   "2025 business tax return", "Voided check", "Bank account verification through DecisionLogic or a web share (sent at closing)"];
 var STIPS_A_OVER = ["Current AR and AP aging reports", "2026 profit & loss statement and balance sheet",
   "Last 2 years of business tax returns, or the most recent year's business tax return with a signed 8821 (business)"];
@@ -804,6 +809,66 @@ function mulliganSched(funded, factor, n, halfWeeks, rnd){
   return (_msCache[key] = rows);
 }
 
+/* ---- 12/10 merged MONTHLY amortization: RTMI (weekly, summed into months) + iBusiness Funding (monthly) ----
+   Larry: "use the apr calc here [calculator.net APR calculator] and add a monthly amm schedule for ibusiness and merge it
+   with an amm schedule with the RTMI offers". iBusiness = calculator.net: loan = deposited + financed fee, monthly rate =
+   quoted / 12, payment unrounded internally, rounded for display (60-mo checked 12/10: month 1 $5,038.92 interest /
+   $2,554.03 principal / $272,420.97 balance, month 60 ends $0). RTMI = its weekly schedule (mulliganSched, roundPay)
+   summed into months: month m = weeks round(52(m-1)/12)+1 .. round(52m/12), 4 or 5 payments. 100% PP on every offer,
+   so Balance = payoff. No total-interest / total-repayment line (iBusiness noPayback rule). */
+function ibizMonthly(o){
+  var m = model(o), L = m.advance, r = o.rate/12, n = Number(o.nPay), out = [];
+  if(!L) return out;
+  var P = L*r/(1-Math.pow(1+r,-n)), bal = L;
+  for(var k=1;k<=n;k++){ var it = bal*r, pr = (k < n) ? P - it : bal; bal = (k < n) ? bal - pr : 0;
+    out.push({ interest:it, principal:pr, balance:Math.max(0, bal), pays:1 }); }
+  return out;
+}
+function weeklyToMonths(o){
+  var m = model(o), sc = SCHED[o.schedKey]; if(!m.advance) return [];
+  var w = mulliganSched(m.advance, o.factor, sc.nWeeks, sc.halfWeeks, sc.roundPay), months = Math.round(sc.nWeeks*12/52), out = [];
+  for(var k=1;k<=months;k++){
+    var a = Math.round(52*(k-1)/12), b = Math.min(Math.round(52*k/12), w.length), it = 0, pr = 0;
+    for(var j=a;j<b;j++){ it += w[j].interest; pr += w[j].principal; }
+    out.push({ interest:it, principal:pr, balance:w[b-1].balance, pays:b-a });
+  }
+  return out;
+}
+function amortMonthly(o){ return o.feeOnTop ? ibizMonthly(o) : weeklyToMonths(o); }
+function amortMergedOffers(){ return OFFERS.filter(function(o){ return o.amortMerge && !HIDDEN.has(o.num); }); }
+function amortLegend(grp, txt){
+  var wk = [], mo = [];
+  grp.forEach(function(o){ var L = o.feeOnTop ? mo : wk; if(L.indexOf(o.name) < 0) L.push(o.name); });
+  var b = txt ? function(x){ return x; } : function(x){ return '<b>'+x+'</b>'; };
+  return 'Each row is a month. '+b('Interest')+' and '+b('Principal')+' are what that month'+(txt?"'":'&rsquo;')+'s payments cover; '+b('Balance')+' is the principal still owed after them. '
+    + 'Each lender waives 100% of the remaining interest, so the '+b('Balance is also the payoff amount')+' that month.'
+    + (wk.length ? ' '+wk.join(' and ')+' is paid weekly, so each of its months adds up the 4 or 5 weekly payments made that month.' : '')
+    + (mo.length ? ' '+mo.join(' and ')+' is paid monthly; its loan amount includes its origination fee, so its balance starts at the loan amount.' : '');
+}
+function amortMerged(){
+  var grp = amortMergedOffers(); if(!grp.length) return '';
+  var AR = grp.map(amortMonthly), n = 0; AR.forEach(function(rs){ n = Math.max(n, rs.length); });
+  var names = []; grp.forEach(function(o){ if(names.indexOf(o.name) < 0) names.push(o.name); });
+  var h = '<div class="prepay-section">'
+    + '<div class="prepay-head"><h2 class="prepay-title">'+names.join(' &amp; ')+' &mdash; Monthly Amortization Schedule</h2></div>'
+    + '<div class="prepay-legend">'+amortLegend(grp)+'</div>';
+  var gh = '<tr><th rowspan="2">Month</th>' + grp.map(function(o){ var m = model(o);
+      return '<th class="pg-head" colspan="3">Offer '+o.num+' &middot; '+o.name+' &middot; '+o.termLabel+' &middot; '+money0(m.advance)+(o.feeOnTop ? ' loan' : '')+'</th>'; }).join('') + '</tr>';
+  var sh = '<tr>'+grp.map(function(){ return '<th>Interest</th><th>Principal</th><th>Balance<span class="th-note">= payoff</span></th>'; }).join('')+'</tr>';
+  var body = '';
+  for(var i=0;i<n;i++){
+    if(i % 12 === 0) body += '<tr class="am-year"><td colspan="'+(1+3*grp.length)+'">Year '+(i/12+1)+'</td></tr>';
+    body += '<tr><td data-label="Month">Month '+(i+1)+'</td>';
+    grp.forEach(function(o,g){ var r = AR[g][i], lb = 'Offer '+o.num+' ';
+      if(!r){ body += '<td class="am-gap" data-label="'+lb+'interest">paid off</td><td data-label="'+lb+'principal">&mdash;</td><td data-label="'+lb+'balance">&mdash;</td>'; return; }
+      body += '<td class="am-gap" data-label="'+lb+'interest">'+money(round2(r.interest))+'</td>'
+           +  '<td data-label="'+lb+'principal">'+money(round2(r.principal))+'</td>'
+           +  '<td class="po-payoff" data-label="'+lb+'balance">'+money(round2(r.balance))+'</td>'; });
+    body += '</tr>';
+  }
+  return h + '<div class="tscroll"><table class="prepay am-wide"><thead>'+gh+sh+'</thead><tbody>'+body+'</tbody></table></div></div>';
+}
+
 /* ---- lender-supplied payment-numbered schedules ---------------------------------
    schedCells() returns every figure for one payment index, scaled to the live amount:
      paid   = payments made by then   (derived, so paid + payoff + saved = payback)
@@ -988,7 +1053,7 @@ function daySched(o){
 var SPLIT_HALVES = true;  /* merged schedule renders as two half-tables side by side (Larry 12/7) */
 var MERGE_GROUPS = [[2,3]];  /* 12/8 renumbered: Kapitus = 2, Mulligan 12 = 3 */  /* Larry 12/7: "do a merged amm schedule for kpa and mulligan" */  /* e.g. [[1,3,5,6]] forces those offers into ONE comparison table across terms */
 function schedGroups(){
-  var live = OFFERS.filter(function(o){ return !HIDDEN.has(o.num); })
+  var live = OFFERS.filter(function(o){ return !HIDDEN.has(o.num) && !o.amortMerge; })  /* amortMerge -> amortMerged() */
                    .slice().sort(function(a,b){ return ((a.term-0)-(b.term-0)) || (costRank(a)-costRank(b)) || (a.num-b.num); });
   var forced = {};
   MERGE_GROUPS.forEach(function(g,gi){ g.forEach(function(n){ forced[n] = gi; }); });
@@ -1016,7 +1081,7 @@ function renderPrepay(){
   var html = schedGroups().map(function(grp){
     if(!schedOf(grp[0])) return daySched(grp[0]);
     return grp.length > 1 ? mergedSched(grp) : singleSched(grp[0]);
-  }).join("");
+  }).join("") + amortMerged();
   var pw = document.getElementById("prepayWrap"); pw.innerHTML = html;
   var sw = document.getElementById("schedWrap"); if(sw) sw.hidden = !html;
   pw.hidden = !html;
@@ -1030,7 +1095,7 @@ function downloadPDF(){
   doc.setFont("helvetica","bold"); doc.setFontSize(16); doc.setTextColor(20);
   doc.text("Funding Offers — Fig Tree Homes, LLC", L, y); y+=20;
   doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.setTextColor(90);
-  doc.text("BusinessLoans.com     Prepared December 10, 2026 at 11:37 AM EST     Requested "+money0(STATE.requested), L, y); y+=22;
+  doc.text("BusinessLoans.com     Prepared December 10, 2026 at 11:42 AM EST     Requested "+money0(STATE.requested), L, y); y+=22;
   if(OFFERS_PDF.some(function(o){ return !o.compare; })){ doc.setFont("helvetica","bold"); doc.setFontSize(14); doc.setTextColor(20); doc.text("Offers", L, y); y+=22; }
   var cmpHead = false;
   OFFERS_PDF.forEach(function(o){
@@ -1187,6 +1252,42 @@ function downloadPDF(){
       y2+=12;
     }
   });
+  (function(){  /* 12/10 merged monthly amortization (RTMI + iBusiness), landscape so 5 offers x 3 columns fit */
+    var grp = amortMergedOffers(); if(!grp.length) return;
+    var AR = grp.map(amortMonthly), n = 0; AR.forEach(function(rs){ n = Math.max(n, rs.length); });
+    var LL = 36, RR = 756, x0 = LL + 46, span = (RR - x0) / (3*grp.length), yy;
+    var names = []; grp.forEach(function(o){ if(names.indexOf(o.name) < 0) names.push(o.name); });
+    function colX(j){ return Math.round(x0 + span*(j+1)); }
+    function head(){
+      doc.setFont("helvetica","bold"); doc.setFontSize(6.5); doc.setTextColor(20);
+      grp.forEach(function(o,g){ var m = model(o), cx = x0 + span*(3*g+1.5);
+        doc.text("Offer "+o.num+" · "+o.name, cx, yy, {align:"center"});
+        doc.text(o.termLabel+" · "+money0(m.advance)+(o.feeOnTop ? " loan" : ""), cx, yy+8, {align:"center"}); });
+      yy += 17;
+      doc.text("Month", LL, yy);
+      grp.forEach(function(o,g){ ["Interest","Principal","Balance"].forEach(function(t,k){ doc.text(t, colX(3*g+k), yy, {align:"right"}); }); });
+      yy += 3; doc.setDrawColor(150); doc.line(LL, yy, RR, yy); yy += 9;
+      doc.setFont("helvetica","normal"); doc.setTextColor(45);
+    }
+    doc.addPage("letter","landscape"); yy = 44;
+    doc.setFont("helvetica","bold"); doc.setFontSize(12); doc.setTextColor(20);
+    doc.text(names.join(" & ")+" — Monthly Amortization Schedule", LL, yy); yy += 13;
+    doc.setFont("helvetica","normal"); doc.setFontSize(7.5); doc.setTextColor(90);
+    doc.splitTextToSize(amortLegend(grp, true), RR - LL).forEach(function(line){ doc.text(line, LL, yy); yy += 9; });
+    yy += 6; head();
+    for(var i=0;i<n;i++){
+      if(yy > 578){ doc.addPage("letter","landscape"); yy = 44; head(); }
+      if(i % 12 === 0){ doc.setFont("helvetica","bold"); doc.setTextColor(0,47,104); doc.text("Year "+(i/12+1), LL, yy); yy += 9;
+        doc.setFont("helvetica","normal"); doc.setTextColor(45); }
+      doc.text("Month "+(i+1), LL, yy);
+      grp.forEach(function(o,g){ var r = AR[g][i];
+        if(!r){ doc.text("paid off", colX(3*g), yy, {align:"right"}); doc.text("-", colX(3*g+1), yy, {align:"right"}); doc.text("-", colX(3*g+2), yy, {align:"right"}); return; }
+        doc.text(money(round2(r.interest)), colX(3*g), yy, {align:"right"});
+        doc.text(money(round2(r.principal)), colX(3*g+1), yy, {align:"right"});
+        doc.text(money(round2(r.balance)), colX(3*g+2), yy, {align:"right"}); });
+      yy += 9;
+    }
+  })();
   doc.save((location.pathname.split("/").pop().replace(/\.html$/,"") || "term-sheet")+"-offers.pdf");
 }
 
