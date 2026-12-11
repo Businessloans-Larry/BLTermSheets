@@ -308,14 +308,14 @@ footer{margin-top:14px;padding-top:10px;border-top:2px solid var(--line);font-si
   </div>
 
   <h2 class="section-title">Offers</h2>
-  <div class="allin-note heloc-note"><b>Home equity line of credit (Offers 2&ndash;5):</b> fixed rate and $0 due at closing. The 1.99% origination fee is rolled into the loan, so you receive the full cash amount. Closing takes about <b>2 weeks</b> and includes a free appraisal. <span class="appr">If we did $400,000 or less, closing would take about 1 week and no appraisal would be needed.</span></div>
+  <div class="allin-note heloc-note"><b>Figure home equity line of credit (Offers 2&ndash;5):</b> fixed rate and $0 due at closing. The 1.99% origination fee is rolled into the loan, so you receive the full cash amount. Closing takes about <b>2 weeks</b> and includes a free appraisal. <span class="appr">If we did $400,000 or less, closing would take about 1 week and no appraisal would be needed.</span></div>
   <div id="offerWrap"></div>
 
   <div id="comboWrap"></div>
 
   <div class="closing-grid">
   <div class="closing">
-    <h3>Lender A &mdash; Stipulations / Closing Requirements</h3>
+    <h3>Libertas &mdash; Stipulations / Closing Requirements</h3>
     <ul>
       <li>Driver&rsquo;s License</li>
       <li>Voided Check</li>
@@ -343,7 +343,7 @@ footer{margin-top:14px;padding-top:10px;border-top:2px solid var(--line);font-si
 
 
   <div class="disclosure">
-    <b>Disclosure.</b> This term sheet is for illustration purposes only and is not a commitment to lend. Offers are subject to each lender&rsquo;s final approval and the closing requirements above. Lender A&rsquo;s origination fee is withheld at funding, so the amount deposited is less than the loan amount. Lender B&rsquo;s home equity line reflects its quote as of December 11, 2026 and is subject to final approval, including income and identity verification, plus a free appraisal on amounts over $400,000; its monthly payments are principal and interest on the full loan amount (cash to you plus the origination fee) at a fixed rate. Closing times are estimates and depend on how quickly the remaining steps are completed.
+    <b>Disclosure.</b> This term sheet is for illustration purposes only and is not a commitment to lend. Offers are subject to each lender&rsquo;s final approval and the closing requirements above. Libertas&rsquo; origination fee is withheld at funding, so the amount deposited is less than the loan amount. Figure&rsquo;s home equity line reflects its quote as of December 11, 2026 and is subject to final approval, including income and identity verification, plus a free appraisal on amounts over $400,000; its monthly payments are principal and interest on the full loan amount (cash to you plus the origination fee) at a fixed rate. Closing times are estimates and depend on how quickly the remaining steps are completed.
   </div>
 
   <footer>
@@ -374,10 +374,10 @@ var MASTER_MAX = 1000000;
 var STATE = { requested: 1000000 };
 
 var LENDER_NOTES = {};
-/* Lender A = Libertas approval 12/10/2026 (commercial term loan): $1,000,000, 16 mo, FCR 1.37 with
+/* Libertas approval 12/10/2026 (commercial term loan): $1,000,000, 16 mo, FCR 1.37 with
    7 pts built in (Larry 12/11: "libertas offer at 7 points" = the letter as sent), $1,370,000,
    70 weekly x $19,571.43, 2% fee. Prepayment ladder copied from the letter (months 1-6).
-   Lender B = Figure HELOC, Lead Portal 12/11: box = CASH to the merchant, 1.99% origination added
+   Figure HELOC, Lead Portal 12/11: box = CASH to the merchant, 1.99% origination added
    on top ($735,000 + $14,627 = $749,627). Fixed 9.05% at 10/15/20 yr, 9.30% at 30 yr (rates never
    shown). Payment = monthly amortization of the total loan (matches $9,516 / $7,626 / $6,769 /
    $6,194 to the dollar). Over $400K: free appraisal, about 2 weeks. $400K or less: no appraisal,
@@ -385,13 +385,13 @@ var LENDER_NOTES = {};
 var APPRAISAL_AT = 400000;
 var TIERS = { B:{ short:"Home equity line of credit" } };
 function H(yrs, rate){
-  return { name:"Lender B", heloc:true, tier:"B", tierOrd:2, advance:735000, rate:rate,
+  return { name:"Figure", heloc:true, tier:"B", tierOrd:2, advance:735000, rate:rate,
     term:String(yrs*12), nPay:String(yrs*12), termLabel:yrs+"-Year Fixed", termYears:true,
     freq:"monthly", origPct:0.0199, origLabel:"1.99%", processing:0, noPayback:true,
     position:"", factor:0, weekly:0 };
 }
 var OFFERS = [
-  { name:"Lender A", advance:1000000, factor:1.37, weekly:19571.43, nPay:"70", term:"16", termLabel:"16-Month",
+  { name:"Libertas", advance:1000000, factor:1.37, weekly:19571.43, nPay:"70", term:"16", termLabel:"16-Month",
     origPct:0.02, origLabel:"2%", processing:0, position:"", forgive:"Pay off early &amp; save",
     prepay:{ ranges:["1","2","3","4","5","6"],
              payoff:[1120000,1140000,1160000,1180000,1200000,1220000],
@@ -495,7 +495,7 @@ function renderOffers(){
      3+ offers -> ONE chart, every offer a row, sorted term asc -> advance -> factor, with
      Term + Lender columns (no lender groups, no term bands). 1-2 offers -> the big cards.
      Define OFFERS in the same order (term asc, then amount, then price) so o.num reads 1..N
-     straight down the table. Lender column shows o.name ("Lender A/B/C" unless Larry says real names). */
+     straight down the table. Lender column shows o.name ("Libertas/B/C" unless Larry says real names). */
   var LIVEOFF = OFFERS.filter(function(o){ return !HIDDEN.has(o.num) && tierLive(o); });
   var useChart = true; /* lists, never cards (Larry 12/7) */
 
@@ -543,7 +543,7 @@ function renderOffers(){
     var showPayback = LIVEOFF.some(function(o){ return !o.noPayback; });
     var hasApr = LIVEOFF.some(function(o){ return o.apr; });
     var allOnTop = LIVEOFF.length && LIVEOFF.every(function(o){ return o.feeOnTop; });
-    var allHeloc = true; /* Lender A is a term loan too: Loan Amount / Cash to You reads right for every row */
+    var allHeloc = true; /* Libertas is a term loan too: Loan Amount / Cash to You reads right for every row */
     var advHead = (allOnTop || allHeloc) ? 'Loan Amount' : 'Advance', netHead = allHeloc ? 'Cash to You' : allOnTop ? 'Deposited to You' : 'Net Advance';
     var colspan = 8 + (showPayback ? 1 : 0) + (hasForgive ? 1 : 0) + (hasApr ? 1 : 0); var lastBand = null;
     var rows = sorted.map(function(o){
@@ -852,7 +852,7 @@ function downloadPDF(){
   }
   if(TL.length){
     doc.setFont("helvetica","bold"); doc.setFontSize(11); doc.setTextColor(20);
-    doc.text("Lender A — Stipulations / Closing Requirements", L, y); y+=14;
+    doc.text("Libertas — Stipulations / Closing Requirements", L, y); y+=14;
     doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.setTextColor(45);
     ["Driver's License","Voided Check","Bank Verification","Most recent business tax return with all exhibits, including ownership",
      "Year-to-date P&L and balance sheet","Year-end P&L and balance sheet","Last 12 months of bank statements, all business-related accounts",
