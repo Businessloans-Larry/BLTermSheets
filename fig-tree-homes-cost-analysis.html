@@ -47,11 +47,14 @@ td .sub{display:block;font-size:11px;color:var(--slate);}
   td:first-child::before{content:none;}
 }
 @media print{
-  body{background:#fff;font-size:12.5px;}
+  body{background:#fff;font-size:12px;line-height:1.45;}
   .container{max-width:none;padding:0;}
-  h2{font-size:18px;margin:16px 0 6px;}
+  .logo{height:28px;margin-bottom:10px;} .eyebrow{margin-bottom:5px;} .bar{padding:12px 18px;margin-bottom:12px;} .bar .name{font-size:23px;}
+  h2{font-size:16.5px;margin:10px 0 4px;}
+  .plain,.how,.bottom{padding:8px 16px;} .plain p{margin-bottom:4px;} .how{font-size:12px;} .bottom li{margin:3px 0;}
   .blk{break-inside:avoid;page-break-inside:avoid;}
-  table{font-size:11px;} th{font-size:10px;padding:6px 10px;} td{padding:5px 10px;}
+  table{font-size:11px;} th{font-size:10px;padding:5px 10px;} td{padding:3.5px 10px;} td .sub{display:inline;font-size:10px;margin-left:4px;}
+  .notes{margin-top:12px;font-size:11px;} .contact{margin-top:10px;}
   @page{size:letter;margin:0.5in;}
 }
 </style>
@@ -62,17 +65,26 @@ td .sub{display:block;font-size:11px;color:var(--slate);}
   <p class="eyebrow">Cost Analysis</p>
   <div class="bar">
     <div><div class="lab">Prepared For</div><div class="name">Fig Tree Homes, LLC</div></div>
-    <div class="meta">Prepared December 10, 2026 at 1:41 PM EST<br>Larry Coon &middot; BusinessLoans.com</div>
+    <div class="meta">Prepared December 28, 2026 at 12:30 PM EST<br>Larry Coons &middot; BusinessLoans.com</div>
   </div>
 
-  <div class="how">Every offer is priced on the <b>same $250,000 loan</b>, so this is apples to apples. <b>Total cost</b> means the interest you pay up to the day you pay the loan off, plus the lender&rsquo;s up-front fee. Every one of these offers forgives the rest of the interest when you pay early, so paying off sooner always costs less.</div>
+  <div class="how">Every offer is priced on the <b>same $250,000 loan</b>, so this is apples to apples. <b>Total cost</b> means the interest you pay up to the day you pay the loan off, plus the up-front fee. Every one of these offers forgives the rest of the interest when you pay early, so paying off sooner always costs less.</div>
+
+  <section class="blk">
+  <h2>Year-end pricing: fund by December 31, 2026</h2>
+  <div class="plain">
+    <p>Two lenders cost less than before <b>if your loan funds on or before December 31, 2026</b>, and every number below assumes it does. <b>Mulligan Funding:</b> BusinessLoans.com reimburses 3% of the 4% fee after closing, so your cost is 1%. <b>iBusiness Funding:</b> the fee drops from 9.99% to 5.99%.</p>
+    <p>Miss the date and the full fees apply. On this $250,000 loan that adds <b>$7,500</b> to Mulligan Funding and about <b>$8,578</b> to iBusiness Funding.</p>
+
+  </div>
+  </section>
 
   <section class="blk">
   <h2>The cheapest loan: RTMI 12-Month</h2>
   <div class="plain">
-    <p>Total cost <b>$45,000</b> (18% of the loan), and no up-front fee. It is the cheapest offer on the table, about <b>$14,000</b> less than the next best.</p>
-    <p>The catch is the payment: <b>$5,673 a week</b>, about <b>$24,583 a month</b>, for a year.</p>
-    <p>Kapitus and Mulligan Funding&rsquo;s 12-month offers cost $17,250 to $18,500 more, with slightly higher payments. No reason to pick them over this one.</p>
+    <p>Total cost <b>$45,000</b> (18% of the loan), and no up-front fee. It is the cheapest offer on the table, <b>$11,000</b> less than the next best, Mulligan Funding 12-Month.</p>
+    <p>The catch is the payment: <b>$5,673 a week</b>, about <b>$24,583 a month</b>, for a year. Mulligan Funding and Kapitus have slightly higher 12-month payments <i>and</i> cost more, so they only make sense if you need a bigger loan than RTMI offers.</p>
+
   </div>
   </section>
 
@@ -80,47 +92,64 @@ td .sub{display:block;font-size:11px;color:var(--slate);}
   <h2>More breathing room: RTMI 18-Month</h2>
   <div class="plain">
     <p>The payment drops to <b>$4,071 a week</b>, about <b>$17,639 a month</b>. Pay it off at 12 months and the total cost is <b>$58,972</b>; run the full 18 months and it is <b>$67,500</b>. No up-front fee.</p>
-    <p>Every other 17 and 18-month offer (Chedr, Mulligan Funding and Kapitus) costs more <i>and</i> has a higher payment. No reason to pick one of them over this one.</p>
+    <p>Mulligan Funding 17-Month is now a close second: <b>$68,250</b> if it runs full term, with a payment of about $18,490 a month. Chedr and Kapitus cost more than both.</p>
+
+  </div>
+  </section>
+
+  <section class="blk">
+  <h2>About half the payment: iBusiness Funding 3-Year</h2>
+  <div class="plain">
+    <p><b>$9,290 a month.</b> With the lower fee, paying it off at month 12 costs <b>$58,144</b>, about the same as RTMI 18-Month ($58,972), and it leaves about <b>$86,062</b> more working in your business over that year.</p>
+    <p>The catch is the payoff: at month 12 you would still owe <b>$182,540</b> to close it out, versus <b>$97,306</b> on RTMI 18-Month. After about month 13 RTMI is the cheaper one; by month 18 this costs <b>$7,292</b> more.</p>
+
   </div>
   </section>
 
   <section class="blk">
   <h2>The lowest payment: iBusiness Funding 5-Year</h2>
   <div class="plain">
-    <p><b>$6,903 a month.</b> Compared with RTMI 18-Month, it leaves about <b>$106,120</b> more working in your business over the first year, and that room costs about <b>$15,722</b> more if you pay it off at month 12. By month 18 it is <b>$170,534</b> more in the business for <b>$30,476</b> more in cost.</p>
-    <p>The catch is the payoff: at month 12 you would still owe <b>$219,148</b> to close it out, versus <b>$97,306</b> on RTMI 18-Month. And its <b>$22,707</b> up-front fee is gone the day it funds, no matter how soon you pay it off.</p>
-    <p>The 3-Year ($9,290 a month) and 4-Year ($7,740 a month) sit in between: $66,722 and $71,059 if paid off at month 12.</p>
+    <p><b>$6,903 a month.</b> Compared with RTMI 18-Month, it leaves about <b>$114,698</b> more working in your business over the first year, and that room costs about <b>$7,144</b> more if you pay it off at month 12. By month 18 it is <b>$179,112</b> more in the business for <b>$21,898</b> more in cost.</p>
+    <p>At month 12 you would still owe <b>$219,148</b>. The <b>$14,129</b> up-front fee is gone the day it funds, no matter how soon you pay it off. The 4-Year sits in between: $7,740 a month, $62,481 if paid off at month 12.</p>
+
   </div>
   </section>
 
   <section class="blk">
-  <h2>Loan size limits</h2>
-  <div class="plain"><p>RTMI goes up to <b>$300,000</b>. If you need more, Mulligan Funding, Chedr and Kapitus 18-Month go to <b>$350,000</b>, and Kapitus 12-Month goes to <b>$400,000</b>. iBusiness Funding tops out at <b>$250,000</b> in your hand.</p></div>
+  <h2>If you need more than $300,000</h2>
+  <div class="plain">
+    <p>RTMI stops at <b>$300,000</b>. From there up to <b>$350,000</b>, Mulligan Funding is now the lowest cost on both the 12-Month and the 17-Month. Kapitus 12-Month is the only one that goes to <b>$400,000</b>. iBusiness Funding tops out at <b>$250,000</b> in your hand.</p>
+
+  </div>
   </section>
 
   <section class="blk">
   <h2>Bottom line</h2>
   <div class="bottom"><ul>
     <li>Can you carry about <b>$24,600 a month</b>? Take <b>RTMI 12-Month</b>. It is the cheapest money here.</li>
-    <li>Need the payment closer to <b>$17,600 a month</b> and plan to pay it off within 18 months? Take <b>RTMI 18-Month</b>.</li>
-    <li>Need the payment under <b>$10,000 a month</b>? Go with <b>iBusiness Funding</b>; the 5-Year is the lowest at $6,903. Compared with RTMI 18-Month, you pay about $15,700 extra in year one for that room.</li>
-  </ul></div>
+    <li>Need the payment closer to <b>$17,600 a month</b> and plan to use the full 18 months? Take <b>RTMI 18-Month</b>.</li>
+    <li>Need the payment under <b>$10,000 a month</b>? Take <b>iBusiness Funding 3-Year</b> if you expect to pay it off in about a year. If you need the lowest payment possible, the 5-Year is $6,903.</li>
+    <li>Need more than <b>$300,000</b>? Take <b>Mulligan Funding</b>, up to $350,000.</li>
+    <li>Mulligan Funding and iBusiness Funding only work out this way if the loan <b>funds by December 31, 2026</b>.</li>
+    </ul></div>
   </section>
 
   <section class="blk">
   <h2>Every offer at a glance</h2>
   <table>
     <thead><tr><th>Offer</th><th>Payment,<br>about per month</th><th>Total cost if paid<br>off at 12 months</th><th>Total cost if paid<br>off at 18 months</th></tr></thead>
-    <tbody><tr><td data-label="Offer"><b>Offer 1</b> &middot; RTMI &middot; 12-Month</td><td data-label="Payment, about per month">$24,583</td><td data-label="Total cost if paid off at 12 months">$45,000</td><td data-label="Total cost if paid off at 18 months">$45,000 <span class="sub">done at month 12</span></td></tr><tr><td data-label="Offer"><b>Offer 2</b> &middot; Kapitus &middot; 12-Month</td><td data-label="Payment, about per month">$25,523</td><td data-label="Total cost if paid off at 12 months">$62,250</td><td data-label="Total cost if paid off at 18 months">$62,250 <span class="sub">done at month 12</span></td></tr><tr><td data-label="Offer"><b>Offer 3</b> &middot; Mulligan Funding &middot; 12-Month</td><td data-label="Payment, about per month">$25,292</td><td data-label="Total cost if paid off at 12 months">$63,500</td><td data-label="Total cost if paid off at 18 months">$63,500 <span class="sub">done at month 12</span></td></tr><tr><td data-label="Offer"><b>Offer 4</b> &middot; Chedr &middot; 17-Month</td><td data-label="Payment, about per month">$18,973</td><td data-label="Total cost if paid off at 12 months">$66,986</td><td data-label="Total cost if paid off at 18 months">$72,800 <span class="sub">done at month 17</span></td></tr><tr><td data-label="Offer"><b>Offer 5</b> &middot; Chedr &middot; 17-Month</td><td data-label="Payment, about per month">$19,545</td><td data-label="Total cost if paid off at 12 months">$68,047</td><td data-label="Total cost if paid off at 18 months">$74,800 <span class="sub">done at month 17</span></td></tr><tr><td data-label="Offer"><b>Offer 6</b> &middot; Mulligan Funding &middot; 17-Month</td><td data-label="Payment, about per month">$18,490</td><td data-label="Total cost if paid off at 12 months">$69,081</td><td data-label="Total cost if paid off at 18 months">$75,750 <span class="sub">done at month 17</span></td></tr><tr><td data-label="Offer"><b>Offer 7</b> &middot; RTMI &middot; 18-Month</td><td data-label="Payment, about per month">$17,639</td><td data-label="Total cost if paid off at 12 months">$58,972</td><td data-label="Total cost if paid off at 18 months">$67,500</td></tr><tr><td data-label="Offer"><b>Offer 8</b> &middot; Kapitus &middot; 18-Month</td><td data-label="Payment, about per month">$17,793</td><td data-label="Total cost if paid off at 12 months">$70,479</td><td data-label="Total cost if paid off at 18 months">$80,000</td></tr><tr><td data-label="Offer"><b>Offer 9</b> &middot; iBusiness Funding &middot; 3-Year</td><td data-label="Payment, about per month">$9,290</td><td data-label="Total cost if paid off at 12 months">$66,722</td><td data-label="Total cost if paid off at 18 months">$83,370</td></tr><tr><td data-label="Offer"><b>Offer 10</b> &middot; iBusiness Funding &middot; 4-Year</td><td data-label="Payment, about per month">$7,740</td><td data-label="Total cost if paid off at 12 months">$71,059</td><td data-label="Total cost if paid off at 18 months">$91,509</td></tr><tr><td data-label="Offer"><b>Offer 11</b> &middot; iBusiness Funding &middot; 5-Year</td><td data-label="Payment, about per month">$6,903</td><td data-label="Total cost if paid off at 12 months">$74,694</td><td data-label="Total cost if paid off at 18 months">$97,976</td></tr></tbody>
+    <tbody><tr><td data-label="Offer"><b>Offer 1</b> &middot; RTMI &middot; 12-Month</td><td data-label="Payment, about per month">$24,583</td><td data-label="Total cost if paid off at 12 months">$45,000</td><td data-label="Total cost if paid off at 18 months">$45,000 <span class="sub">done at month 12</span></td></tr><tr><td data-label="Offer"><b>Offer 2</b> &middot; Mulligan Funding* &middot; 12-Month</td><td data-label="Payment, about per month">$25,292</td><td data-label="Total cost if paid off at 12 months">$56,000</td><td data-label="Total cost if paid off at 18 months">$56,000 <span class="sub">done at month 12</span></td></tr><tr><td data-label="Offer"><b>Offer 3</b> &middot; Kapitus &middot; 12-Month</td><td data-label="Payment, about per month">$25,523</td><td data-label="Total cost if paid off at 12 months">$62,250</td><td data-label="Total cost if paid off at 18 months">$62,250 <span class="sub">done at month 12</span></td></tr><tr><td data-label="Offer"><b>Offer 4</b> &middot; Mulligan Funding* &middot; 17-Month</td><td data-label="Payment, about per month">$18,490</td><td data-label="Total cost if paid off at 12 months">$61,581</td><td data-label="Total cost if paid off at 18 months">$68,250 <span class="sub">done at month 17</span></td></tr><tr><td data-label="Offer"><b>Offer 5</b> &middot; Chedr &middot; 17-Month</td><td data-label="Payment, about per month">$18,973</td><td data-label="Total cost if paid off at 12 months">$66,986</td><td data-label="Total cost if paid off at 18 months">$72,800 <span class="sub">done at month 17</span></td></tr><tr><td data-label="Offer"><b>Offer 6</b> &middot; Chedr &middot; 17-Month</td><td data-label="Payment, about per month">$19,545</td><td data-label="Total cost if paid off at 12 months">$68,047</td><td data-label="Total cost if paid off at 18 months">$74,800 <span class="sub">done at month 17</span></td></tr><tr><td data-label="Offer"><b>Offer 7</b> &middot; RTMI &middot; 18-Month</td><td data-label="Payment, about per month">$17,639</td><td data-label="Total cost if paid off at 12 months">$58,972</td><td data-label="Total cost if paid off at 18 months">$67,500</td></tr><tr><td data-label="Offer"><b>Offer 8</b> &middot; Kapitus &middot; 18-Month</td><td data-label="Payment, about per month">$17,793</td><td data-label="Total cost if paid off at 12 months">$70,479</td><td data-label="Total cost if paid off at 18 months">$80,000</td></tr><tr><td data-label="Offer"><b>Offer 9</b> &middot; iBusiness Funding* &middot; 3-Year</td><td data-label="Payment, about per month">$9,290</td><td data-label="Total cost if paid off at 12 months">$58,144</td><td data-label="Total cost if paid off at 18 months">$74,792</td></tr><tr><td data-label="Offer"><b>Offer 10</b> &middot; iBusiness Funding* &middot; 4-Year</td><td data-label="Payment, about per month">$7,740</td><td data-label="Total cost if paid off at 12 months">$62,481</td><td data-label="Total cost if paid off at 18 months">$82,931</td></tr><tr><td data-label="Offer"><b>Offer 11</b> &middot; iBusiness Funding* &middot; 5-Year</td><td data-label="Payment, about per month">$6,903</td><td data-label="Total cost if paid off at 12 months">$66,116</td><td data-label="Total cost if paid off at 18 months">$89,398</td></tr></tbody>
   </table>
   </section>
 
   <ul class="notes">
+    <li>* Year-end pricing. The loan must fund on or before December 31, 2026. After that, add $7,500 to Mulligan Funding and about $8,578 to iBusiness Funding.</li>
+    <li>Offer numbers match your updated term sheet.</li>
     <li>Weekly payments are shown as about-per-month (weekly payment &times; 52 &divide; 12) so they line up with the monthly ones.</li>
-    <li>iBusiness Funding approved $250,000 in your hand, which is a $274,975 loan once its fee is added. It is scaled to a $250,000 loan here to match the others.</li>
+    <li>iBusiness Funding approved $250,000 in your hand, which is a $264,975 loan once its fee is added. It is scaled to a $250,000 loan here to match the others.</li>
     <li>Full offer details: <a href="https://businessloans-larry.github.io/BLTermSheets/fig-tree-homes.html">your Fig Tree Homes term sheet</a>. Not a commitment to lend; final terms are set by each lender at closing.</li>
   </ul>
-  <div class="contact">Questions? Larry Coon &middot; <a href="tel:+18437799063">(843) 779-9063</a> &middot; <a href="mailto:larry@businessloans.com">larry@businessloans.com</a></div>
+  <div class="contact">Questions? Larry Coons &middot; <a href="tel:+18437799063">(843) 779-9063</a> &middot; <a href="mailto:larry@businessloans.com">larry@businessloans.com</a></div>
 </div>
 </body>
 </html>
