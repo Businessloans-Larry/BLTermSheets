@@ -314,7 +314,7 @@ footer{margin-top:14px;padding-top:10px;border-top:2px solid var(--line);font-si
   </div>
 
   <h2 class="section-title">Offers</h2>
-  <div class="bat-note"><b>We went to bat for you up front.</b> On Lender A, we lowered the total payback on the 100% prepay offers and took the origination fee to $0 on the others. Crossed-out figures show the pricing before the cut.</div>
+  <div class="bat-note"><b>We went to bat for you up front.</b> On the Mulligan Funding offers, we lowered the total payback on the 100% prepay offers and took the origination fee to $0 on the 50% prepay offers. Crossed-out figures show the pricing before the cut.</div>
   <div id="offerWrap"></div>
 
   <div id="comboWrap"></div>
@@ -323,7 +323,7 @@ footer{margin-top:14px;padding-top:10px;border-top:2px solid var(--line);font-si
   <h2 class="section-title">Closing Documents</h2>
   <div class="closing-grid">
   <div class="closing">
-    <h3>Lender A — Stipulations / Closing Requirements</h3>
+    <h3>Mulligan Funding — Stipulations / Closing Requirements</h3>
     <ul>
       <li>Signed Loan Agreement</li>
       <li>Valid US government-issued photo ID</li>
@@ -331,7 +331,7 @@ footer{margin-top:14px;padding-top:10px;border-top:2px solid var(--line);font-si
     </ul>
   </div>
   <div class="closing">
-    <h3>Lender B — Stipulations / Closing Requirements</h3>
+    <h3>Fundomate — Stipulations / Closing Requirements</h3>
     <ul>
       <li>Driver's License</li>
       <li>Voided Check</li>
@@ -383,16 +383,16 @@ var STATE = { requested: 300000 };
 
 var LENDER_NOTES = {}; /* optional: { "Group Name":"note under the group header", ... } */
 var OFFERS = [
-  { name:"Lender A", advance:250000, weekly:0, nPay:"52", term:"12", termLabel:"12-Month", payMode:"ceil", processing:0, position:"", factor:1.197, old:{factor:1.29}, priceReduced:true, origPct:0.04, origLabel:"4%", forgive:"100% of remaining interest waived" },
-  { name:"Lender A", advance:250000, weekly:0, nPay:"52", term:"12", termLabel:"12-Month", payMode:"ceil", processing:0, position:"", factor:1.247, old:{factor:1.29}, priceReduced:true, feeCut:true, oldOrigPct:0.025, oldOrigLabel:"2.5%", origPct:0, origLabel:"0%", forgive:"50% of remaining interest waived" },
-  { name:"Lender B", advance:250000, weekly:0, nPay:"52", term:"12", termLabel:"12-Month", payMode:"ceil", processing:0, position:"", factor:1.27, origPct:0.025, origLabel:"2.5%", forgive:"Pay off early &amp; save, months 1 to 5",
+  { name:"Mulligan Funding", advance:250000, weekly:0, nPay:"52", term:"12", termLabel:"12-Month", payMode:"ceil", processing:0, position:"", factor:1.197, old:{factor:1.29}, priceReduced:true, origPct:0.04, origLabel:"4%", forgive:"100% of remaining interest waived" },
+  { name:"Mulligan Funding", advance:250000, weekly:0, nPay:"52", term:"12", termLabel:"12-Month", payMode:"ceil", processing:0, position:"", factor:1.247, old:{factor:1.29}, priceReduced:true, feeCut:true, oldOrigPct:0.025, oldOrigLabel:"2.5%", origPct:0, origLabel:"0%", forgive:"50% of remaining interest waived" },
+  { name:"Fundomate", advance:250000, weekly:0, nPay:"52", term:"12", termLabel:"12-Month", payMode:"ceil", processing:0, position:"", factor:1.27, origPct:0.025, origLabel:"2.5%", forgive:"Pay off early &amp; save, months 1 to 5",
     prepay:{ unit:"month", ranges:["1 month", "2 months", "3 months", "4 months", "5 months"], payoff:[275000, 280000, 285000, 290000, 295000], saved:[42500, 37500, 32500, 27500, 22500] } },
-  { name:"Lender A", advance:272200, weekly:0, nPay:"56", term:"13", termLabel:"13-Month", payMode:"ceil", processing:0, position:"", factor:1.26, old:{factor:1.31}, priceReduced:true, origPct:0.04, origLabel:"4%", forgive:"100% of remaining interest waived" },
-  { name:"Lender A", advance:272200, weekly:0, nPay:"56", term:"13", termLabel:"13-Month", payMode:"ceil", processing:0, position:"", factor:1.31, feeCut:true, oldOrigPct:0.025, oldOrigLabel:"2.5%", origPct:0, origLabel:"0%", forgive:"50% of remaining interest waived" },
-  { name:"Lender A", advance:285200, weekly:0, nPay:"60", term:"14", termLabel:"14-Month", payMode:"ceil", processing:0, position:"", factor:1.291, old:{factor:1.341}, priceReduced:true, origPct:0.04, origLabel:"4%", forgive:"100% of remaining interest waived" },
-  { name:"Lender A", advance:285200, weekly:0, nPay:"60", term:"14", termLabel:"14-Month", payMode:"ceil", processing:0, position:"", factor:1.341, feeCut:true, oldOrigPct:0.025, oldOrigLabel:"2.5%", origPct:0, origLabel:"0%", forgive:"50% of remaining interest waived" },
-  { name:"Lender A", advance:300000, weekly:0, nPay:"64", term:"15", termLabel:"15-Month", payMode:"ceil", processing:0, position:"", factor:1.311, old:{factor:1.361}, priceReduced:true, origPct:0.04, origLabel:"4%", forgive:"100% of remaining interest waived" },
-  { name:"Lender A", advance:300000, weekly:0, nPay:"64", term:"15", termLabel:"15-Month", payMode:"ceil", processing:0, position:"", factor:1.361, feeCut:true, oldOrigPct:0.025, oldOrigLabel:"2.5%", origPct:0, origLabel:"0%", forgive:"50% of remaining interest waived" }
+  { name:"Mulligan Funding", advance:272200, weekly:0, nPay:"56", term:"13", termLabel:"13-Month", payMode:"ceil", processing:0, position:"", factor:1.26, old:{factor:1.31}, priceReduced:true, origPct:0.04, origLabel:"4%", forgive:"100% of remaining interest waived" },
+  { name:"Mulligan Funding", advance:272200, weekly:0, nPay:"56", term:"13", termLabel:"13-Month", payMode:"ceil", processing:0, position:"", factor:1.31, feeCut:true, oldOrigPct:0.025, oldOrigLabel:"2.5%", origPct:0, origLabel:"0%", forgive:"50% of remaining interest waived" },
+  { name:"Mulligan Funding", advance:285200, weekly:0, nPay:"60", term:"14", termLabel:"14-Month", payMode:"ceil", processing:0, position:"", factor:1.291, old:{factor:1.341}, priceReduced:true, origPct:0.04, origLabel:"4%", forgive:"100% of remaining interest waived" },
+  { name:"Mulligan Funding", advance:285200, weekly:0, nPay:"60", term:"14", termLabel:"14-Month", payMode:"ceil", processing:0, position:"", factor:1.341, feeCut:true, oldOrigPct:0.025, oldOrigLabel:"2.5%", origPct:0, origLabel:"0%", forgive:"50% of remaining interest waived" },
+  { name:"Mulligan Funding", advance:300000, weekly:0, nPay:"64", term:"15", termLabel:"15-Month", payMode:"ceil", processing:0, position:"", factor:1.311, old:{factor:1.361}, priceReduced:true, origPct:0.04, origLabel:"4%", forgive:"100% of remaining interest waived" },
+  { name:"Mulligan Funding", advance:300000, weekly:0, nPay:"64", term:"15", termLabel:"15-Month", payMode:"ceil", processing:0, position:"", factor:1.361, feeCut:true, oldOrigPct:0.025, oldOrigLabel:"2.5%", origPct:0, origLabel:"0%", forgive:"50% of remaining interest waived" }
 ];
 
 /* number offers in array order — shown in each card's title */
@@ -900,7 +900,7 @@ function downloadPDF(){
   doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.setTextColor(90);
   doc.text("BusinessLoans.com     Prepared December 30, 2026 at 9:16 AM EST     Requested "+money0(STATE.requested), L, y); y+=18;
   doc.setFontSize(9); doc.setTextColor(0,110,60);
-  doc.text(["We went to bat for you up front on Lender A: lower payback on the 100% prepay offers, no origination fee on the others.", "Where two figures are shown, the first is the pricing before the cut and the second is your pricing."], L, y); y+=32;
+  doc.text(["We went to bat for you up front with Mulligan Funding: lower payback on 100% prepay, no origination fee on 50% prepay.", "Where two figures are shown, the first is the pricing before the cut and the second is your pricing."], L, y); y+=32;
   var cmpHead = false;
   OFFERS_PDF.forEach(function(o){
     var m = model(o);
@@ -929,10 +929,10 @@ function downloadPDF(){
   if(y > 760 - (60 + 12*12)){ doc.addPage(); y=60; }
   y+=2; doc.setDrawColor(205); doc.line(L,y,R,y); y+=14;
   doc.setFontSize(9); doc.setFont("helvetica","bold"); doc.setTextColor(20);
-  doc.text("Lender A — stipulations / closing requirements:", L, y); y+=13;
+  doc.text("Mulligan Funding — stipulations / closing requirements:", L, y); y+=13;
   doc.setFont("helvetica","normal"); doc.setFontSize(8); doc.setTextColor(45);
   ["Signed Loan Agreement", "Valid US government-issued photo ID", "Voided Check for the account ending in 3241"].forEach(function(r){ if(y>760){doc.addPage(); y=60;} doc.text("- "+r, L, y); y+=12; });
-  [["Lender B", ["Driver's License", "Voided Check", "Bank Verification", "Accounts receivable aging report", "Most recent tax return", "Signed Contract"]]].forEach(function(b){
+  [["Fundomate", ["Driver's License", "Voided Check", "Bank Verification", "Accounts receivable aging report", "Most recent tax return", "Signed Contract"]]].forEach(function(b){
     y+=8; if(y>740){doc.addPage(); y=60;} doc.setFont("helvetica","bold"); doc.setFontSize(9); doc.setTextColor(20);
     doc.text(b[0]+" — stipulations / closing requirements:", L, y); y+=13;
     doc.setFont("helvetica","normal"); doc.setFontSize(8); doc.setTextColor(45);
